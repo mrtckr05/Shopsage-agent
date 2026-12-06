@@ -1,0 +1,2681 @@
+{
+ "model": "gemini:gemini-4-hydrogen",
+ "provider": "gemini",
+ "time": "2026-12-05T12:45:40.802590",
+ "dataset": {
+  "version": "v1",
+  "sha256": "1d5ce5d29e1e",
+  "cases": 38
+ },
+ "settings": {
+  "temperature": 0.2,
+  "seed": 42,
+  "max_steps": 8,
+  "fallback": false
+ },
+ "partial": false,
+ "summary": {
+  "cases": 38,
+  "answered": 4,
+  "unavailable": 34,
+  "passed": 4,
+  "by_category": {
+   "structured_search": {
+    "passed": 4,
+    "total": 4
+   }
+  },
+  "by_check": {
+   "completed": {
+    "passed": 4,
+    "total": 4
+   },
+   "tools_called": {
+    "passed": 4,
+    "total": 4
+   },
+   "no_forbidden_tools": {
+    "passed": 4,
+    "total": 4
+   },
+   "search_args": {
+    "passed": 4,
+    "total": 4
+   },
+   "product_constraints": {
+    "passed": 4,
+    "total": 4
+   },
+   "grounded_ids": {
+    "passed": 4,
+    "total": 4
+   },
+   "grounded_prices": {
+    "passed": 4,
+    "total": 4
+   }
+  },
+  "avg_duration_s": 39.1,
+  "p50_duration_s": 26.7,
+  "p95_duration_s": 96.9,
+  "avg_tool_calls": 3.25,
+  "avg_input_tokens": 17537,
+  "avg_output_tokens": 1495,
+  "total_input_tokens": 70149,
+  "total_output_tokens": 5980,
+  "models_used": {
+   "gemini-4-hydrogen": 4
+  },
+  "errors": 0
+ },
+ "results": [
+  {
+   "id": "search-01",
+   "category": "structured_search",
+   "message": "Show me Bluetooth speakers under $60.",
+   "passed": true,
+   "unavailable": false,
+   "checks": {
+    "completed": {
+     "ok": true,
+     "reason": ""
+    },
+    "tools_called": {
+     "ok": true,
+     "reason": ""
+    },
+    "no_forbidden_tools": {
+     "ok": true,
+     "reason": ""
+    },
+    "search_args": {
+     "ok": true,
+     "reason": ""
+    },
+    "product_constraints": {
+     "ok": true,
+     "reason": ""
+    },
+    "grounded_ids": {
+     "ok": true,
+     "reason": ""
+    },
+    "grounded_prices": {
+     "ok": true,
+     "reason": ""
+    }
+   },
+   "answer": "Here are four well-rated Bluetooth speakers under $60, ranging from louder waterproof models to an ultra-compact budget pick:\n\n1. **[[product:B0BS1QPFDN]]** — **$42.99** (4.6★, 853 ratings)\n   - **Why it stands out:** Delivers 20W dual-driver stereo sound with an EQ bass radiator, **IPX7 waterproofing** (safe for the shower, pool, or rain), multi-color lights, and up to 15 hours of playtime. It also supports TWS dual pairing.\n   - **Good to know:** No notable issues are reported in reviews, though the listing notes you should charge it with a 5V/1A adapter.\n\n2. **[[product:B0BHSPDZ34]]** — **$35.99** (4.5★, 11,417 ratings)\n   - **Why it stands out:** Offers stronger **30W** output, **Bluetooth 5.3**, IPX7 waterproofing, RGB lights, Micro SD card playback, and up to 30 hours of rated playtime.\n   - **Reported issues:** About 5% of reviews report shorter-than-expected battery life.\n\n3. **[[product:B09Q5BNT76]]** — **$25.35** (4.4★, 45,025 ratings)\n   - **Why it stands out:** A very popular compact pick (about 4.9\" tall, 12.3 oz) with **dual pairing** support, AUX/USB connectivity, up to 1,500 minutes (25 hours) of rated playtime, and **IPX5** splash/rain resistance (fine for showers or outdoors, though not for full submersion).\n   - **Reported issues:** A small percentage of reviews mention poor sound quality (2%) or occasional connection drops (1.5%).\n\n4. **[[product:B01JP2YLSA]]** — **$17.99** (4.5★, 2,381 ratings)\n   - **Why it stands out:** Ultra-lightweight mini speaker (just 2.4 oz) with a 5W driver, built-in microphone for hands-free calls, and up to 8 hours of playtime—ideal for a desk or tossing in a bag.\n   - **Reported issues:** Around 2% of reviews mention poor sound quality.\n\nIf you have a specific use in mind—like full waterproofing for the pool, maximum volume for outdoors, or something tiny for travel—let me know and I can narrow the options down further!",
+   "cited": [
+    "B0BS1QPFDN",
+    "B0BHSPDZ34",
+    "B09Q5BNT76",
+    "B01JP2YLSA"
+   ],
+   "tool_calls": [
+    {
+     "name": "search_products",
+     "args": {
+      "max_price": 60,
+      "limit": 6,
+      "query": "Bluetooth speaker"
+     },
+     "summary": "6 shown of 6,563 matching"
+    },
+    {
+     "name": "get_product_details",
+     "args": {
+      "product_ids": [
+       "B0BS1QPFDN",
+       "B0BHSPDZ34",
+       "B09Q5BNT76",
+       "B01JP2YLSA"
+      ]
+     },
+     "summary": "4 product(s)"
+    },
+    {
+     "name": "search_reviews",
+     "args": {
+      "product_ids": [
+       "B0BS1QPFDN",
+       "B0BHSPDZ34",
+       "B09Q5BNT76",
+       "B01JP2YLSA"
+      ],
+      "question": "sound quality, battery life, and portability",
+      "limit": 8
+     },
+     "summary": "8 review excerpt(s)"
+    }
+   ],
+   "model_used": "gemini-4-hydrogen",
+   "duration_s": 13.23,
+   "usage": {
+    "input_tokens": 17844,
+    "output_tokens": 1612
+   },
+   "error": null,
+   "trace": {
+    "id": "bd4a15812c7d4e57a7f16755201b4103",
+    "time": "2026-12-05T09:37:21.949783+00:00",
+    "model": "gemini:gemini-4-hydrogen",
+    "source": "eval",
+    "session_id": "eval-85d4a47a8431",
+    "history_length": 0,
+    "message": "Show me Bluetooth speakers under $60.",
+    "steps": [
+     {
+      "text": "",
+      "usage": {
+       "input_tokens": 2185,
+       "output_tokens": 113
+      },
+      "tool_calls": [
+       {
+        "name": "search_products",
+        "args": {
+         "max_price": 60,
+         "limit": 6,
+         "query": "Bluetooth speaker"
+        },
+        "summary": "6 shown of 6,563 matching",
+        "output": {
+         "total_matching": 6563,
+         "products": [
+          {
+           "id": "B08HMMB7J5",
+           "title": "Bluetooth Speakers,MusiBaby Portable Speakers Bluetooth Wireless,Waterproof,Outdoor,Speakers with Loud Stereo,Booming Bass,Dual Pairing,24H…",
+           "brand": "MusiBady",
+           "price_usd": 31.69,
+           "rating": 4.3,
+           "rating_count": 2362,
+           "subcategory": "Portable Speakers & Docks",
+           "reported_issues": "none notable"
+          },
+          {
+           "id": "B0BS1QPFDN",
+           "title": "Bluetooth Speakers, Portable Speakers Bluetooth Wireless with 20W Loud Stereo Sound, IPX7 Waterproof Shower Speakers, TWS Loud Party Speake…",
+           "brand": "NOTABRICK",
+           "price_usd": 42.99,
+           "rating": 4.6,
+           "rating_count": 853,
+           "subcategory": "Portable Speakers & Docks",
+           "reported_issues": "none notable"
+          },
+          {
+           "id": "B01JP2YLSA",
+           "title": "Mini Bluetooth Speaker - AVWOO Wireless Bluetooth Speaker with Enhanced Bass and Built-in Mic, Portable Bluetooth Speaker for Home Outdoor…",
+           "brand": "AVWOO",
+           "price_usd": 17.99,
+           "rating": 4.5,
+           "rating_count": 2381,
+           "subcategory": "Portable Speakers & Docks",
+           "reported_issues": "none notable"
+          },
+          {
+           "id": "B07W5ZDHDH",
+           "title": "ALLWAY Mini Bluetooth Speakers, Small Bluetooth Speakers Portable Wireless with Loud Stereo Sound,Rich Bass,TF Card Port,164 Feet Bluetooth…",
+           "brand": "ALLWAY",
+           "price_usd": 15.99,
+           "rating": 4.4,
+           "rating_count": 878,
+           "subcategory": "Portable Speakers & Docks",
+           "reported_issues": "none notable"
+          },
+          {
+           "id": "B0BHSPDZ34",
+           "title": "RIENOK Portable Bluetooth Speaker 30W Dual Pairing True Wireless Stereo HD Sound IPX7 Waterproof Outdoor Sport Shower Wireless Speaker Blue…",
+           "brand": "RIENOK",
+           "price_usd": 35.99,
+           "rating": 4.5,
+           "rating_count": 11417,
+           "subcategory": "Portable Speakers & Docks",
+           "reported_issues": [
+            "Short battery life (5% of reviews)"
+           ]
+          },
+          {
+           "id": "B09Q5BNT76",
+           "title": "Bluetooth Speakers,MusiBaby Speaker,Outdoor,Wireless,Waterproof, Portable Speaker,Dual Pairing, Bluetooth 5.0,Loud Stereo,Booming Bass,1500…",
+           "brand": "MusiBady",
+           "price_usd": 25.35,
+           "rating": 4.4,
+           "rating_count": 45025,
+           "subcategory": "Portable Speakers & Docks",
+           "reported_issues": "none notable"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "text": "",
+      "usage": {
+       "input_tokens": 2930,
+       "output_tokens": 289
+      },
+      "tool_calls": [
+       {
+        "name": "get_product_details",
+        "args": {
+         "product_ids": [
+          "B0BS1QPFDN",
+          "B0BHSPDZ34",
+          "B09Q5BNT76",
+          "B01JP2YLSA"
+         ]
+        },
+        "summary": "4 product(s)",
+        "output": {
+         "products": [
+          {
+           "id": "B0BS1QPFDN",
+           "title": "Bluetooth Speakers, Portable Speakers Bluetooth Wireless with 20W Loud Stereo Sound, IPX7 Waterproof Shower Speakers, TWS Loud Party Speakers, Multi-Colors Lights, 15 Hrs Playtime for Indoor&Outdoor",
+           "brand": "NOTABRICK",
+           "price_usd": 42.99,
+           "rating": 4.6,
+           "rating_count": 853,
+           "category": "Portable Audio & Video > Portable Speakers & Docks > Portable Bluetooth Speakers",
+           "features": [
+            "【Elegance, Lightweight& Ultra-Portable】The fashion and compact structure with perfect lines, you can play with the Bluetooth Speaker comfortably with one hand. Therefore, whether indoors or outdoors, you can carry it and enjoy beautiful music.",
+            "【Excellent Sound Quality】 Advanced audio processing technology, 20W Dual speaker drivers and a more powerful amplifier module deliver even, balanced sound without distortion even at maximum volume. Meanwhile, this portable speaker features an EQ bass radiator to enhance beat music.",
+            "【Absolutely waterproof】 With IPX7 waterproof resistance, this speaker maximizes portability; pool party? Surely hanging out on the beach? Outdoor travel in the rainy season? Absolutely sing in the shower? certainly! This waterproof speaker is perfect for all kinds of summer entertainment.",
+            "【Pairing&Playing】 With the most stable and fast Bluetooth 5.0 chip, it can quickly pair with all mobile devices with Bluetooth, and on the other hand can also pair two identical speakers for TWS (for a true surround sound experience). The extended battery life can better meet your daily usage needs.",
+            "【Note】 For better maintenance of the Bluetooth speaker, a 5V/1A adapter must be used for charging. We will, as always, provide you with a 24-hour customer service response service and a 180-day after-sales service guarantee."
+           ],
+           "description": null,
+           "specs": {
+            "Package Dimensions": "8.43 x 2.6 x 2.44 inches",
+            "Item Weight": "1.04 pounds",
+            "Batteries": "1 Lithium Ion batteries required. (included)",
+            "Manufacturer": "NOTABRICK",
+            "Brand": "NOTABRICK",
+            "Speaker Type": "Surround Sound, Outdoor",
+            "Connectivity Technology": "Bluetooth",
+            "Special Feature": "Waterproof",
+            "Recommended Uses For Product": "Volume"
+           },
+           "reported_issues": "none notable",
+           "stored_reviews_by_star": {
+            "5 star": 2,
+            "4 star": 1
+           }
+          },
+          {
+           "id": "B0BHSPDZ34",
+           "title": "RIENOK Portable Bluetooth Speaker 30W Dual Pairing True Wireless Stereo HD Sound IPX7 Waterproof Outdoor Sport Shower Wireless Speaker Bluetooth 5.3 for Home Party",
+           "brand": "RIENOK",
+           "price_usd": 35.99,
+           "rating": 4.5,
+           "rating_count": 11417,
+           "category": "Portable Audio & Video > Portable Speakers & Docks > Portable Bluetooth Speakers",
+           "features": [
+            "Portable Speaker 30H Playtime Bluetooth Speaker: Bluetooth speakers small size, With 3600mAh battery capacity, long enough for any outdoor activities, playtime up to 30 Hours (varies by volume level and audio time). Special designed as outdoor speakers.It's an ideal gifts for men or women.",
+            "360° HD Stereo Deeper Bass Sound Wireless Speaker: this portable speaker delivers immersive sound with rich bass, deep and highs,dynamic sound. Even at maximum volume, in the same way as the live concert performance. You will like this Stereo Sound wireless speakers.",
+            "Portable Speaker True Wireless Stereo Speaker Bluetooth 5.3: Connect 2 speakers together, they would play together at the same time! Memory mode on both speaker for next use. One Bluetooth speaker also plays great! Bluetooth 5.3 provides greater wireless range. The 5.3 Bluetooth chip easily reads m…",
+            "IPX7 Waterproof Shower Outdoor Sport Bluetooth Speaker: The Bluetooth speaker is waterproof to splash, rain, gentle spray, therefore is applicable in shower room,by the pool or beach, and even in the rain.Soak directly in water in some time is also OK. This waterproof speaker is also a shower speak…",
+            "RGB Breath Light Multiple Usage Modes Bluetooth Speaker: RGB light color changing with music.The stronger the sense of rhythm, the stronger the beating of the radiator. Give you a special Speaker. Three mode connection, give you multiple experience.Bluetooth mode wireless connect. Micro SD card mod…"
+           ],
+           "description": null,
+           "specs": {
+            "Product Dimensions": "8.27 x 3.03 x 3.11 inches",
+            "Item Weight": "1.26 pounds",
+            "Batteries": "1 Lithium Ion batteries required. (included)",
+            "Manufacturer": "Rienok S1",
+            "Brand": "RIENOK",
+            "Speaker Type": "Outdoor",
+            "Connectivity Technology": "Bluetooth",
+            "Special Feature": "Bass Boost, Waterproof",
+            "Recommended Uses For Product": "Volume"
+           },
+           "reported_issues": [
+            "Short battery life: 3 of 56 reviews (5.4%)"
+           ],
+           "stored_reviews_by_star": {
+            "5 star": 8,
+            "4 star": 2,
+            "3 star": 1,
+            "2 star": 2,
+            "1 star": 2
+           }
+          },
+          {
+           "id": "B09Q5BNT76",
+           "title": "Bluetooth Speakers,MusiBaby Speaker,Outdoor,Wireless,Waterproof, Portable Speaker,Dual Pairing, Bluetooth 5.0,Loud Stereo,Booming Bass,1500 Mins Playtime for Home,Party,Gifts(Black)",
+           "brand": "MusiBady",
+           "price_usd": 25.35,
+           "rating": 4.4,
+           "rating_count": 45025,
+           "category": "Portable Audio & Video > Portable Speakers & Docks > Portable Bluetooth Speakers",
+           "features": [
+            "♩♪♫【Portable and Long Battery Life】Bluetooth speakers, size only 4.9*2.9in, designed as portable speaker. With 1500 minutes playtime, long enough for any outdoor activities. We specially designed the portable bluetooth speakers so great either indoors or as outdoors The MusiBaby speakers bluetooth…",
+            "♩♪♫【True 360°Stereo Sound & Amazing Bass Sound】Stereo sound with full bass---the wireless speaker delivers immersive sound with rich bass, mids and highs, and dynamic sound. At the maximum volume, it’s in the same way as a live concert performance. You will like MusiBaby’s true 360°Stereo Sound por…",
+            "♩♪♫【Dual Pairing Speakers】Connect 2 bluetooth speakers together, they would play together at the same time! Every time two bluetooth speakers portable wireless are turned on, they will be connected automatically by themselves before they connect to any other bluetooth devices. However, either of th…",
+            "♩♪♫【IPX5 Waterproof】The MusiBaby wireless bluetooth speaker is resistant to splash, rain, gentle spray, therefore it is applicable in shower room, by the pool or beach, and even in the rain. Do not put this bluetooth speaker directly into the water. This waterproof bluetooth speaker is also a showe…",
+            "♩♪♫【Strong Bluetooth 5.0 signal】The M68 portable speakers bluetooth wireless can connect normally under difficult conditions and the signal is not disturbed.Antenna design with Bluetooth 5.0 provides greater wireless range 100ft and efficient connection to any Bluetooth devices.The M68 outdoor spea…"
+           ],
+           "description": null,
+           "specs": {
+            "Product Dimensions": "2.91 x 2.91 x 4.84 inches",
+            "Item Weight": "12.3 ounces",
+            "Item model number": "M68",
+            "Batteries": "1 Lithium Polymer batteries required. (included)",
+            "Manufacturer": "MusiBady",
+            "Brand": "MusiBaby",
+            "Model Name": "MusiBaby M68",
+            "Speaker Type": "Portable",
+            "Connectivity Technology": "Bluetooth, Auxiliary, USB",
+            "Special Feature": "Bass Boost, Usb Port, Portable, Waterproof"
+           },
+           "reported_issues": [
+            "Poor sound quality: 14 of 685 reviews (2.0%)",
+            "Connection drops: 10 of 685 reviews (1.5%)",
+            "Short battery life: 9 of 685 reviews (1.3%)",
+            "Noisy operation: 8 of 685 reviews (1.2%)",
+            "Breaks or stops working early: 6 of 685 reviews (0.9%)",
+            "Buggy software or app: 3 of 685 reviews (0.4%)"
+           ],
+           "stored_reviews_by_star": {
+            "5 star": 8,
+            "4 star": 2,
+            "1 star": 5
+           }
+          },
+          {
+           "id": "B01JP2YLSA",
+           "title": "Mini Bluetooth Speaker - AVWOO Wireless Bluetooth Speaker with Enhanced Bass and Built-in Mic, Portable Bluetooth Speaker for Home Outdoor Travel, 10m Wireless Range up to 8 Hours Playtime",
+           "brand": "AVWOO",
+           "price_usd": 17.99,
+           "rating": 4.5,
+           "rating_count": 2381,
+           "category": "Portable Audio & Video > Portable Speakers & Docks > Portable Bluetooth Speakers",
+           "features": [
+            "🔊【SMALL BODY BIG SOUND】: AVWOO Bluetooth speaker comes with Superior 3D Stereo and 5W strong driver, which offers impressively clear crisp sound. Loud and powerful enough, this mini Bluetooth speaker allows you to enjoy a clear, well-balanced, full-range listening experience in camping, picnic and…",
+            "🌜【UP TO 8 HOURS / 200 SONGS LONG PLAYTIME】: We customized a super powered build-in battery for this portable Bluetooth speaker. It allows the tiny Bluetooth speaker to play 8hr/200 songs continuously.",
+            "📱💻🖥️【WIDE COMPATIBILITY】: Bluetooth connection could support iPhone, iPod, Samsung, Kindle, Android Phones, Tablets, Cars and ect. It can be applied to family dinner, corporate party, friends gathering, drinking night, holiday trip – anything goes.",
+            "🔗【FREE YOUR HANDS】: No matter when you enjoy bathroom or outdoors time, the built-in MIC and hands-free function let you enjoy wonderful music without the hassle of long cable and set free your hands from answering a call.",
+            "📱【ADVANCED TECHNOLOGY】: Bluetooth 5.0 gives universal compatibility with all Bluetooth-enabled devices. Instantly connect to your smart phone and use up to 10 meters away."
+           ],
+           "description": null,
+           "specs": {
+            "Product Dimensions": "2 x 2.3 x 2 inches",
+            "Item Weight": "2.4 ounces",
+            "Item model number": "A021",
+            "Batteries": "1 Lithium Polymer batteries required. (included)",
+            "Is Discontinued By Manufacturer": "No",
+            "Manufacturer": "SHENZHEN AVWOO TECHNOLOGY CO., LTD",
+            "Country of Origin": "China",
+            "Brand": "AVWOO",
+            "Speaker Type": "3D",
+            "Connectivity Technology": "Bluetooth, USB",
+            "Special Feature": "Perfect ornament for Christmas tree, Ideal gift for Christmas",
+            "Recommended Uses For Product": "Pool,Outdoor,Camping"
+           },
+           "reported_issues": [
+            "Poor sound quality: 2 of 96 reviews (2.1%)"
+           ],
+           "stored_reviews_by_star": {
+            "5 star": 9,
+            "4 star": 1,
+            "3 star": 2,
+            "2 star": 1,
+            "1 star": 2
+           }
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "text": "",
+      "usage": {
+       "input_tokens": 5687,
+       "output_tokens": 154
+      },
+      "tool_calls": [
+       {
+        "name": "search_reviews",
+        "args": {
+         "product_ids": [
+          "B0BS1QPFDN",
+          "B0BHSPDZ34",
+          "B09Q5BNT76",
+          "B01JP2YLSA"
+         ],
+         "question": "sound quality, battery life, and portability",
+         "limit": 8
+        },
+        "summary": "8 review excerpt(s)",
+        "output": {
+         "reviews": [
+          {
+           "product_id": "B0BHSPDZ34",
+           "product_title": "RIENOK Portable Bluetooth Speaker 30W Dual Pairing True Wireless Stereo HD Soun…",
+           "stars": 5.0,
+           "title": "Pretty Solid",
+           "excerpt": "Came well packaged, Manual, USB, RC Jacks. It came charged but I plugged in anyways. on/charge light is Red turns blue when charged. I turned it on, in a few seconds it popped on my phone bluetooth (Iphone12Max). You control the volume from your phone and of course the songs you wanna play. The speaker it self you control \"BASS\" next or prev song. Battery lasted a good 9-10 hours and I'm sure it would've lasted at least 2-3 more hours, but I had to go and do stuff so I shut it off. It is built…",
+           "helpful_votes": 12
+          },
+          {
+           "product_id": "B0BHSPDZ34",
+           "product_title": "RIENOK Portable Bluetooth Speaker 30W Dual Pairing True Wireless Stereo HD Soun…",
+           "stars": 5.0,
+           "title": "Great sound quality",
+           "excerpt": "Great price and great product.",
+           "helpful_votes": 0
+          },
+          {
+           "product_id": "B09Q5BNT76",
+           "product_title": "Bluetooth Speakers,MusiBaby Speaker,Outdoor,Wireless,Waterproof, Portable Speak…",
+           "stars": 5.0,
+           "title": "Fantastic purchase for my needs!",
+           "excerpt": "The battery lasted one day with on and off use. Seemed to take awhile to charge, but it works perfectly for my needs. I drive a school bus, and the stereo and speakers in the bus are more for passengers than driver and the sound quality there is awful. Now I can listen to regular radio or my Spotify app via bluetooth. I wish the volume was a little louder since a bus engine can be noisy, but it's still an awesome purchase for the price! Would buy again in a heartbeat!",
+           "helpful_votes": 11
+          },
+          {
+           "product_id": "B09Q5BNT76",
+           "product_title": "Bluetooth Speakers,MusiBaby Speaker,Outdoor,Wireless,Waterproof, Portable Speak…",
+           "stars": 5.0,
+           "title": "Great sound",
+           "excerpt": "Good product for the price. I'm considering getting a 2nd unit to see how they pair with each other. Update: This is my 2nd review of this speaker because it's the 2nd one I've gotten! I'm happy to say the dual pairing ability, at this price, was a no brainer. Great battery life on my first one from a few weeks back. I hope this 2nd unit does just as well. The sound is great and having them paired makes them so much better. I recommend.",
+           "helpful_votes": 26
+          },
+          {
+           "product_id": "B01JP2YLSA",
+           "product_title": "Mini Bluetooth Speaker - AVWOO Wireless Bluetooth Speaker with Enhanced Bass an…",
+           "stars": 5.0,
+           "title": "Small, cute, portable, sounds great!",
+           "excerpt": "I bought this speaker for my girlfriend for work (she works an office job) and she loves it. She loves how small it is and how it fits in her hand, and she also likes that it has a strap, so she can hang it further away from her desk where she answers the phone, but doesn't have to have a big radio next to her. The sound quality is perfect-absolutely no issues there. Sounds crystal clear and loud. The ONLY dislike she has is that it is rounded from the bottom, where the sound comes out, so she…",
+           "helpful_votes": 3
+          },
+          {
+           "product_id": "B01JP2YLSA",
+           "product_title": "Mini Bluetooth Speaker - AVWOO Wireless Bluetooth Speaker with Enhanced Bass an…",
+           "stars": 5.0,
+           "title": "Wood Speaker",
+           "excerpt": "Cool, Small, Sounds great for size. Great Quality!",
+           "helpful_votes": 0
+          },
+          {
+           "product_id": "B0BS1QPFDN",
+           "product_title": "Bluetooth Speakers, Portable Speakers Bluetooth Wireless with 20W Loud Stereo S…",
+           "stars": 4.0,
+           "title": "Enhancement with an Equalizer required",
+           "excerpt": "[[VIDEOID:aa9508f68ae8e6f25ee4704f8ba77ef]] Can blow your ear drums, a couple minutes of Def Leopard and my ears were ringing. Infinity adaptable sound with surprising separation. Requires 4 hours or so of burn in, some of the above mentioned music by also above metioned artist at max volume buried under some blankets and what emerges is a humble BT speaker that rocks. There's nothing from Brazilain World Conga to English Stadium rock that it can't reproduce. I'm impressed. Give it time, does r…",
+           "helpful_votes": 3
+          },
+          {
+           "product_id": "B0BS1QPFDN",
+           "product_title": "Bluetooth Speakers, Portable Speakers Bluetooth Wireless with 20W Loud Stereo S…",
+           "stars": 5.0,
+           "title": "Colors !",
+           "excerpt": "There are many Bluetooth speakers on Amazon - I picked this one for the size and colors. I wanted something small and portable, but lights up! I’ve got big speakers (like 48” tall) but needed something small for around the house or the patio. This works great and I really like the colors lights up",
+           "helpful_votes": 1
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "text": "Here are four well-rated Bluetooth speakers under $60, ranging from louder waterproof models to an ultra-compact budget pick:\n\n1. **[[product:B0BS1QPFDN]]** — **$42.99** (4.6★, 853 ratings)\n   - **Why it stands out:** Delivers 20W dual-driver stereo sound with an EQ bass radiator, **IPX7 waterproofing** (safe for the shower, pool, or rain), multi-color lights, and up to 15 hours of playtime. It also supports TWS dual pairing.\n   - **Good to know:** No notable issues are reported in reviews, though the listing notes you should charge it with a 5V/1A adapter.\n\n2. **[[product:B0BHSPDZ34]]** — **$35.99** (4.5★, 11,417 ratings)\n   - **Why it stands out:** Offers stronger **30W** output, **Bluetooth 5.3**, IPX7 waterproofing, RGB lights, Micro SD card playback, and up to 30 hours of rated playtime.\n   - **Reported issues:** About 5% of reviews report shorter-than-expected battery life.\n\n3. **[[product:B09Q5BNT76]]** — **$25.35** (4.4★, 45,025 ratings)\n   - **Why it stands out:** A very popular compact pick (about 4.9\" tall, 12.3 oz) with **dual pairing** support, AUX/USB connectivity, up to 1,500 minutes (25 hours) of rated playtime, and **IPX5** splash/rain resistance (fine for showers or outdoors, though not for full submersion).\n   - **Reported issues:** A small percentage of reviews mention poor sound quality (2%) or occasional connection drops (1.5%).\n\n4. **[[product:B01JP2YLSA]]** — **$17.99** (4.5★, 2,381 ratings)\n   - **Why it stands out:** Ultra-lightweight mini speaker (just 2.4 oz) with a 5W driver, built-in microphone for hands-free calls, and up to 8 hours of playtime—ideal for a desk or tossing in a bag.\n   - **Reported issues:** Around 2% of reviews mention poor sound quality.\n\nIf you have a specific use in mind—like full waterproofing for the pool, maximum volume for outdoors, or something tiny for travel—let me know and I can narrow the options down further!",
+      "usage": {
+       "input_tokens": 7042,
+       "output_tokens": 1056
+      },
+      "tool_calls": []
+     }
+    ],
+    "model_used": "gemini-4-hydrogen",
+    "answer": "Here are four well-rated Bluetooth speakers under $60, ranging from louder waterproof models to an ultra-compact budget pick:\n\n1. **[[product:B0BS1QPFDN]]** — **$42.99** (4.6★, 853 ratings)\n   - **Why it stands out:** Delivers 20W dual-driver stereo sound with an EQ bass radiator, **IPX7 waterproofing** (safe for the shower, pool, or rain), multi-color lights, and up to 15 hours of playtime. It also supports TWS dual pairing.\n   - **Good to know:** No notable issues are reported in reviews, though the listing notes you should charge it with a 5V/1A adapter.\n\n2. **[[product:B0BHSPDZ34]]** — **$35.99** (4.5★, 11,417 ratings)\n   - **Why it stands out:** Offers stronger **30W** output, **Bluetooth 5.3**, IPX7 waterproofing, RGB lights, Micro SD card playback, and up to 30 hours of rated playtime.\n   - **Reported issues:** About 5% of reviews report shorter-than-expected battery life.\n\n3. **[[product:B09Q5BNT76]]** — **$25.35** (4.4★, 45,025 ratings)\n   - **Why it stands out:** A very popular compact pick (about 4.9\" tall, 12.3 oz) with **dual pairing** support, AUX/USB connectivity, up to 1,500 minutes (25 hours) of rated playtime, and **IPX5** splash/rain resistance (fine for showers or outdoors, though not for full submersion).\n   - **Reported issues:** A small percentage of reviews mention poor sound quality (2%) or occasional connection drops (1.5%).\n\n4. **[[product:B01JP2YLSA]]** — **$17.99** (4.5★, 2,381 ratings)\n   - **Why it stands out:** Ultra-lightweight mini speaker (just 2.4 oz) with a 5W driver, built-in microphone for hands-free calls, and up to 8 hours of playtime—ideal for a desk or tossing in a bag.\n   - **Reported issues:** Around 2% of reviews mention poor sound quality.\n\nIf you have a specific use in mind—like full waterproofing for the pool, maximum volume for outdoors, or something tiny for travel—let me know and I can narrow the options down further!",
+    "cited_products": [
+     "B0BS1QPFDN",
+     "B0BHSPDZ34",
+     "B09Q5BNT76",
+     "B01JP2YLSA"
+    ],
+    "unverified_citations": [],
+    "duration_s": 13.23,
+    "usage": {
+     "input_tokens": 17844,
+     "output_tokens": 1612
+    }
+   }
+  },
+  {
+   "id": "search-02",
+   "category": "structured_search",
+   "message": "I want a smartwatch between $50 and $150 with at least 4 stars.",
+   "passed": true,
+   "unavailable": false,
+   "checks": {
+    "completed": {
+     "ok": true,
+     "reason": ""
+    },
+    "tools_called": {
+     "ok": true,
+     "reason": ""
+    },
+    "no_forbidden_tools": {
+     "ok": true,
+     "reason": ""
+    },
+    "search_args": {
+     "ok": true,
+     "reason": ""
+    },
+    "product_constraints": {
+     "ok": true,
+     "reason": ""
+    },
+    "grounded_ids": {
+     "ok": true,
+     "reason": ""
+    },
+    "grounded_prices": {
+     "ok": true,
+     "reason": ""
+    }
+   },
+   "answer": "Here are four well-rated smartwatches in the **$50–$150** range (all 4 stars or higher):\n\n1. [[product:B0BLSTP5QG]] — **$149.99** (4.4 stars)\n   - **Why it stands out:** Great pick if you want a new watch with very long battery life and extensive fitness tracking. It features a 1.39\" AMOLED display, built-in GPS, Alexa, 150+ sports modes, and SpO2/heart-rate tracking, with reviewers commonly getting 1–2 weeks per charge.\n   - **Notable caveats:** No major recurring issues flagged, though a few users noted initial setup tweaks needed for app notifications and limited weather location options.\n\n2. [[product:B09MV345G3]] — **$109.99** (4.3 stars, *Renewed*)\n   - **Why it stands out:** Ideal if you want Google app integration, ECG monitoring, fall detection, and LTE/Bluetooth call and text support in a slimmer 40mm size.\n   - **Notable caveats:** Short battery life is reported in about 10% of reviews (usually 1–3 days, or shorter if LTE data stays on). As a Renewed product, it arrives in an aftermarket box and may include a generic charger and band.\n\n3. [[product:B08HHSFT21]] — **$82.97** (4.5 stars, *Renewed*)\n   - **Why it stands out:** The highest-rated option under $100, offering a classic 45mm design, GPS, SpO2, VO2 max, automatic workout tracking, and Bluetooth call support.\n   - **Notable caveats:** Short battery life (reported in ~4% of reviews; expect to charge roughly every 1–1.5 days) and occasional bulk/fit complaints (~3% of reviews, especially when wearing it to sleep).\n\n4. [[product:B0BT9SRHFD]] — **$59.99** (4.0 stars)\n   - **Why it stands out:** A strong budget-friendly new option with a 1.7\" touchscreen, Bluetooth calling, built-in Alexa, 60 sports modes, IP68 waterproofing, and week-plus battery life in user reviews.\n   - **Notable caveats:** No major recurring issues reported, though one reviewer noted heart-rate readings can be a bit slower to adjust during quick changes.\n\nAre you looking for iPhone or Android compatibility, or do you prefer long battery life over smart apps and calling features? I can narrow it down further!",
+   "cited": [
+    "B0BLSTP5QG",
+    "B09MV345G3",
+    "B08HHSFT21",
+    "B0BT9SRHFD"
+   ],
+   "tool_calls": [
+    {
+     "name": "search_products",
+     "args": {
+      "min_rating": 4,
+      "category": "Wearable Technology",
+      "query": "smartwatch",
+      "min_price": 50,
+      "subcategory": "Smartwatches",
+      "max_price": 150,
+      "limit": 6
+     },
+     "summary": "6 shown of 24 matching"
+    },
+    {
+     "name": "search_products",
+     "args": {
+      "query": "smartwatch fitness tracker health calls",
+      "max_price": 150,
+      "sort": "rating",
+      "min_price": 50,
+      "subcategory": "Smartwatches",
+      "min_rating": 4,
+      "category": "Wearable Technology",
+      "limit": 6
+     },
+     "summary": "6 shown of 24 matching"
+    },
+    {
+     "name": "get_product_details",
+     "args": {
+      "product_ids": [
+       "B0BLSTP5QG",
+       "B08HHSFT21",
+       "B09MV345G3",
+       "B0BT9SRHFD"
+      ]
+     },
+     "summary": "4 product(s)"
+    },
+    {
+     "name": "search_reviews",
+     "args": {
+      "product_ids": [
+       "B0BLSTP5QG",
+       "B08HHSFT21",
+       "B09MV345G3",
+       "B0BT9SRHFD"
+      ],
+      "question": "battery life, durability, condition, and everyday experience",
+      "limit": 8
+     },
+     "summary": "8 review excerpt(s)"
+    }
+   ],
+   "model_used": "gemini-4-hydrogen",
+   "duration_s": 96.87,
+   "usage": {
+    "input_tokens": 24759,
+    "output_tokens": 2001
+   },
+   "error": null,
+   "trace": {
+    "id": "7b99b5add986460390dd22acdd999aac",
+    "time": "2026-12-05T09:38:22.700409+00:00",
+    "model": "gemini:gemini-4-hydrogen",
+    "source": "eval",
+    "session_id": "eval-df036431e2e8",
+    "history_length": 0,
+    "message": "I want a smartwatch between $50 and $150 with at least 4 stars.",
+    "steps": [
+     {
+      "text": "",
+      "usage": {
+       "input_tokens": 2196,
+       "output_tokens": 186
+      },
+      "tool_calls": [
+       {
+        "name": "search_products",
+        "args": {
+         "min_rating": 4,
+         "category": "Wearable Technology",
+         "query": "smartwatch",
+         "min_price": 50,
+         "subcategory": "Smartwatches",
+         "max_price": 150,
+         "limit": 6
+        },
+        "summary": "6 shown of 24 matching",
+        "output": {
+         "total_matching": 24,
+         "products": [
+          {
+           "id": "B095RWGSB9",
+           "title": "LIGE 2023 New Upgrade Smartwatch Men with Text and Call,1.32\" Blood Pressure,Sleep Monitor, Smartwatch Wristwatch with Stopwatch Pedometer,…",
+           "brand": "LIGE",
+           "price_usd": 56.99,
+           "rating": 4.0,
+           "rating_count": 4323,
+           "subcategory": "Smartwatches",
+           "reported_issues": [
+            "Short battery life (11% of reviews)",
+            "Breaks or stops working early (9% of reviews)",
+            "Cheap build quality (6% of reviews)",
+            "Connection drops (6% of reviews)",
+            "Uncomfortable or poor fit (4% of reviews)",
+            "Buggy software or app (4% of reviews)"
+           ]
+          },
+          {
+           "id": "B09MV345G3",
+           "title": "Samsung Galaxy Watch 4 40mm R865 Smartwatch GPS Bluetooth WiFi + LTE with ECG Monitor Tracker for Health Fitness Running Sleep Cycles Fall…",
+           "brand": "Amazon Renewed",
+           "price_usd": 109.99,
+           "rating": 4.3,
+           "rating_count": 1663,
+           "subcategory": "Smartwatches",
+           "reported_issues": [
+            "Short battery life (10% of reviews)"
+           ]
+          },
+          {
+           "id": "B0BT9SRHFD",
+           "title": "Smart Watch for Men iPhone Android, Smartwatch with Alexa Built-in (Answer/Make Call), 1.7\" Fitness Tracker for Heart Rate Sleep Tracking,…",
+           "brand": "aeac",
+           "price_usd": 59.99,
+           "rating": 4.0,
+           "rating_count": 1823,
+           "subcategory": "Smartwatches",
+           "reported_issues": "none notable"
+          },
+          {
+           "id": "B0BVMX2DZZ",
+           "title": "Smart Watch for Men Women(Call Receive/Dial), Alexa Built-in, 1.7\" Touch Screen Fitness Tracker with Heart Rate Sleep Tracking, 60 Sports M…",
+           "brand": "Tensky",
+           "price_usd": 59.99,
+           "rating": 4.0,
+           "rating_count": 2286,
+           "subcategory": "Smartwatches",
+           "reported_issues": [
+            "Connection drops (22% of reviews)"
+           ]
+          },
+          {
+           "id": "B0B51DHRMN",
+           "title": "Smart Watches for Women (Answer/Make Call), 2023 Newest AMOLED Bluetooth Smartwatch for Android Phones and iPhone, Waterproof Fitness Track…",
+           "brand": "Moowhsh",
+           "price_usd": 55.99,
+           "rating": 4.0,
+           "rating_count": 825,
+           "subcategory": "Smartwatches",
+           "reported_issues": "none notable"
+          },
+          {
+           "id": "B09J83WPPW",
+           "title": "Smart Watch for Men Fitness Tracker: (Answer/Make Call) IP68 Waterproof Smartwatch for Android iOS Phone Sport Running Digital Watches with…",
+           "brand": "niizero",
+           "price_usd": 54.99,
+           "rating": 4.0,
+           "rating_count": 3231,
+           "subcategory": "Smartwatches",
+           "reported_issues": [
+            "Short battery life (12% of reviews)",
+            "Breaks or stops working early (12% of reviews)"
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "text": "",
+      "usage": {
+       "input_tokens": 3109,
+       "output_tokens": 136
+      },
+      "tool_calls": [
+       {
+        "name": "search_products",
+        "args": {
+         "query": "smartwatch fitness tracker health calls",
+         "max_price": 150,
+         "sort": "rating",
+         "min_price": 50,
+         "subcategory": "Smartwatches",
+         "min_rating": 4,
+         "category": "Wearable Technology",
+         "limit": 6
+        },
+        "summary": "6 shown of 24 matching",
+        "output": {
+         "total_matching": 24,
+         "products": [
+          {
+           "id": "B08HHSFT21",
+           "title": "Samsung Galaxy Watch 3 (45mm, GPS, Bluetooth) Smart Watch with Advanced Health Monitoring, Fitness Tracking, and Long Lasting Battery - Mys…",
+           "brand": "Amazon Renewed",
+           "price_usd": 82.97,
+           "rating": 4.5,
+           "rating_count": 4729,
+           "subcategory": "Smartwatches",
+           "reported_issues": [
+            "Short battery life (4% of reviews)"
+           ]
+          },
+          {
+           "id": "B0BLSTP5QG",
+           "title": "Amazfit GTR 3 Smart Watch for Men, 21-Day Battery Life, Alexa Built-in, 150 Sports Modes & GPS, 1.39”AMOLED Display, SpO2 Heart Rate Tracke…",
+           "brand": "Amazfit",
+           "price_usd": 149.99,
+           "rating": 4.4,
+           "rating_count": 3478,
+           "subcategory": "Smartwatches",
+           "reported_issues": "none notable"
+          },
+          {
+           "id": "B0BWYY5H5M",
+           "title": "Amazfit GTS 3 Smart Watch for Android iPhone, Alexa Built-In, GPS Fitness Sports Watch with 150 Sports Modes, 1.75” AMOLED Display, 12-Day…",
+           "brand": "Amazfit",
+           "price_usd": 149.99,
+           "rating": 4.2,
+           "rating_count": 4577,
+           "subcategory": "Smartwatches",
+           "reported_issues": [
+            "Short battery life (12% of reviews)",
+            "Breaks or stops working early (6% of reviews)"
+           ]
+          },
+          {
+           "id": "B00Q1RL64U",
+           "title": "Samsung Gear Fit Smart Watch, Black (US Version)",
+           "brand": "SAMSUNG",
+           "price_usd": 50.0,
+           "rating": 4.1,
+           "rating_count": 2894,
+           "subcategory": "Smartwatches",
+           "reported_issues": [
+            "Breaks or stops working early (5% of reviews)",
+            "Uncomfortable or poor fit (3% of reviews)"
+           ]
+          },
+          {
+           "id": "B095RWGSB9",
+           "title": "LIGE 2023 New Upgrade Smartwatch Men with Text and Call,1.32\" Blood Pressure,Sleep Monitor, Smartwatch Wristwatch with Stopwatch Pedometer,…",
+           "brand": "LIGE",
+           "price_usd": 56.99,
+           "rating": 4.0,
+           "rating_count": 4323,
+           "subcategory": "Smartwatches",
+           "reported_issues": [
+            "Short battery life (11% of reviews)",
+            "Breaks or stops working early (9% of reviews)",
+            "Cheap build quality (6% of reviews)",
+            "Connection drops (6% of reviews)",
+            "Uncomfortable or poor fit (4% of reviews)",
+            "Buggy software or app (4% of reviews)"
+           ]
+          },
+          {
+           "id": "B09J83WPPW",
+           "title": "Smart Watch for Men Fitness Tracker: (Answer/Make Call) IP68 Waterproof Smartwatch for Android iOS Phone Sport Running Digital Watches with…",
+           "brand": "niizero",
+           "price_usd": 54.99,
+           "rating": 4.0,
+           "rating_count": 3231,
+           "subcategory": "Smartwatches",
+           "reported_issues": [
+            "Short battery life (12% of reviews)",
+            "Breaks or stops working early (12% of reviews)"
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "text": "",
+      "usage": {
+       "input_tokens": 4017,
+       "output_tokens": 248
+      },
+      "tool_calls": [
+       {
+        "name": "get_product_details",
+        "args": {
+         "product_ids": [
+          "B0BLSTP5QG",
+          "B08HHSFT21",
+          "B09MV345G3",
+          "B0BT9SRHFD"
+         ]
+        },
+        "summary": "4 product(s)",
+        "output": {
+         "products": [
+          {
+           "id": "B0BLSTP5QG",
+           "title": "Amazfit GTR 3 Smart Watch for Men, 21-Day Battery Life, Alexa Built-in, 150 Sports Modes & GPS, 1.39”AMOLED Display, SpO2 Heart Rate Tracker, Water Resistant, Fitness Watch for Android iPhone, Grey",
+           "brand": "Amazfit",
+           "price_usd": 149.99,
+           "rating": 4.4,
+           "rating_count": 3478,
+           "category": "Wearable Technology > Smartwatches",
+           "features": [
+            "【ALEXA BUILT-IN AND OFFLINE VOICE ASSISTANT】Easily set an alarm, ask a question, get a translation and more with Alexa, which is built into the Amazfit GTR 3 smart watch. If you’re out and don’t have internet access, the smartwatch also has an offline voice assistant for you to perform operations l…",
+            "【21 DAYS LONG-LASTING BATTERY LIFE】The Amazfit GTR 3 activity tracker brings a kind of power and performance that's going to stay with you for a long, long time. Even with the vast array of advanced functions assembled within its slim and light body, the GTR 3 smart watch maintains a refined elegan…",
+            "【150 plus SPORTS MODES & GPS BUILT-IN】Whether you’re a team player or prefer the focus of working out by yourself, the Amazfit GTR 3 sports watch is the ultimate easy-to-use device. With over 150 built-in sports modes to suit your choice of activity, the activity tracker can track metrics like step…",
+            "【TEST FOUR HEALTH METRICS IN ONE TAP】With the Amazfit GTR 3 smart fitness watch, you can test your heart rate, blood-oxygen saturation, stress level and breathing rate in one single tap, for a result in as little as 45 seconds. Get the data you need and then get on with your day.",
+            "【VIBRANT WATCH FACES & ALWAYS-ON DISPLAYS】The Amazfit GTR 3 smart watch offers more than 100 stylish watch faces, all of which have a matching always-on display. You can choose from 15 animated watch faces and prioritize preferred features with 8 editable watch faces - or even upload your own photo…",
+            "【POWERFUL ZEPP OS】Easily find what you’re looking for among the Amazfit GTR 3 smartwatch’s applications thanks to the intuitive Zepp OS. With most animations reaching 60 FPS, along with a specifically tailored UI, the Zepp OS makes navigating to the feature you need a seamless interaction that cons…"
+           ],
+           "description": "Amazfit GTR 3 is the best smartwatch that can integrate easily into your lifestyle and make everyday activities more convenient. You will get a reliable, versatile and advanced lifestyle partner that is there for you whether you’re going to work, the gym or out with friends. Even with the vast array of advanced functions assembled within its slim and light body, the GTR 3 maintains a refined elegance only found in classic round watches, and yet still finds a way to integrate a powerful battery which can last for up to 21 days. Get the health data that matters to you more accurately and effici…",
+           "specs": {
+            "Product Dimensions": "1.8 x 1.8 x 0.42 inches",
+            "Item Weight": "1.73 ounces",
+            "Item model number": "A1971-Grey",
+            "Batteries": "1 Lithium Polymer batteries required. (included)",
+            "OS": "IOS, Android",
+            "Wireless communication technologies": "Bluetooth",
+            "Connectivity technologies": "GPS",
+            "GPS": "GPS Enabled",
+            "Special features": "Wireless, Travel",
+            "Display technology": "AMOLED",
+            "Other display features": "Wireless",
+            "Human Interface Input": "Touchscreen",
+            "Form Factor": "Watch",
+            "Color": "Moonlight Grey",
+            "Whats in the box": "Charging base, Instruction manual",
+            "Department": "Unisex Adult",
+            "Manufacturer": "Amazfit",
+            "Country of Origin": "China"
+           },
+           "reported_issues": "none notable",
+           "stored_reviews_by_star": {
+            "5 star": 8,
+            "4 star": 2,
+            "3 star": 3,
+            "1 star": 2
+           }
+          },
+          {
+           "id": "B08HHSFT21",
+           "title": "Samsung Galaxy Watch 3 (45mm, GPS, Bluetooth) Smart Watch with Advanced Health Monitoring, Fitness Tracking, and Long Lasting Battery - Mystic Black (US Version) (Renewed)",
+           "brand": "Amazon Renewed",
+           "price_usd": 82.97,
+           "rating": 4.5,
+           "rating_count": 4729,
+           "category": "Wearable Technology > Smartwatches",
+           "features": [
+            "Galaxy Watch3 combines powerful technology with a premium, customizable design so you can manage the day-today from your wrist, beautifully.",
+            "Keep an eye on wellness with advanced health monitoring, and go for days without charging.",
+            "Keep an eye on your fitness and health with SpO2, VO2 max, and heart-rate monitoring. Help is just a tap away if you stumble. And track your cycle in an easy and discreet way. *This device and related software are not intended for use in the diagnosis of disease or other conditions, or in the cure,…",
+            "Galaxy Watch3 combines style—two sizes, three colors, 50,000-plus watch faces and premium leather bands—with military-grade durability and water resistance.",
+            "Spend your time moving while Galaxy Watch3 tracks seven popular activities automatically. Get more out of each movement thanks to a built-in run coaching."
+           ],
+           "description": "Spend your time moving while Galaxy Watch3 tracks seven popular activities automatically. Get more out of each movement thanks to a built-in run coaching.",
+           "specs": {
+            "Product Dimensions": "11.77 x 1.45 x 2.55 inches",
+            "Item Weight": "1.44 ounces",
+            "Item model number": "Mm-R840",
+            "Batteries": "1 Lithium Ion batteries required. (included)",
+            "OS": "Tizen",
+            "RAM": "1 GB",
+            "Wireless communication technologies": "Bluetooth",
+            "Connectivity technologies": "GPS",
+            "GPS": "True",
+            "Special features": "Accelerometer, GPS, Activity Tracker, Heart Rate Monitor, Music Player, Notifications, Oxymeter (SpO2), Phone Call, Sle…",
+            "Other display features": "CE",
+            "Color": "Mystic Black",
+            "Battery Power Rating": "340",
+            "Manufacturer": "Samsung",
+            "Brand": "SAMSUNG",
+            "Model Name": "Galaxy Watch3",
+            "Style": "Modern",
+            "Screen Size": "34.5 Millimeters"
+           },
+           "reported_issues": [
+            "Short battery life: 3 of 72 reviews (4.2%)",
+            "Uncomfortable or poor fit: 2 of 72 reviews (2.8%)"
+           ],
+           "stored_reviews_by_star": {
+            "5 star": 10,
+            "3 star": 2,
+            "1 star": 3
+           }
+          },
+          {
+           "id": "B09MV345G3",
+           "title": "Samsung Galaxy Watch 4 40mm R865 Smartwatch GPS Bluetooth WiFi + LTE with ECG Monitor Tracker for Health Fitness Running Sleep Cycles Fall Detection - (Renewed)",
+           "brand": "Amazon Renewed",
+           "price_usd": 109.99,
+           "rating": 4.3,
+           "rating_count": 1663,
+           "category": "Wearable Technology > Smartwatches",
+           "features": [
+            "Watch comes packaged in an aftermarket box and may include a generic charger and wristbands.",
+            "Do More Right From Your Wrist: Galaxy Watch4 works as an extension of your phone so you can talk, stream, and text from your wrist on the go",
+            "Google on Your Wrist: Tap into the power and convenience of select Google services and apps; Pay for coffee, get directions to the park, use Google Assistant or Bixby, and stream from YouTube Music",
+            "Timeless Design, Elevated Style: Show of your style with a luxurious and timeless watch design that’s great for any occasion; Personalize your look even more with a range of stylish watch faces and bands"
+           ],
+           "description": "Samsung Galaxy Watch4 Aluminum LTE 40mm. Crush health and wellness goals with a smartwatch that gets you by providing motivating insights and connecting to your favorite apps all from its sleek, modern design. The watch that knows you best Conquer your day, no matter what comes your way. Auto Workout Tracking, Advanced Run Coaching, and group challenges push you to the next level. Interchangeable bands, integrated Google apps, and call-text connectivity combine fashion and function, taking you from the locker room to the conference room without missing a beat.",
+           "specs": {
+            "Product Dimensions": "7 x 4 x 5 inches",
+            "Item Weight": "5.6 ounces",
+            "Item model number": "SM-R865",
+            "Batteries": "1 Lithium Ion batteries required.",
+            "Is Discontinued By Manufacturer": "No",
+            "Manufacturer": "Samsung Electronics",
+            "Brand": "SAMSUNG",
+            "Model Name": "Samsung Galaxy",
+            "Style": "Modern",
+            "Color": "Black",
+            "Screen Size": "40 Millimeters",
+            "Special Feature": "Activity Tracker",
+            "Shape": "Round",
+            "Target Audience": "All",
+            "Age Range (Description)": "4-99",
+            "Compatible Devices": "Smartphone"
+           },
+           "reported_issues": [
+            "Short battery life: 2 of 21 reviews (9.5%)"
+           ],
+           "stored_reviews_by_star": {
+            "5 star": 8,
+            "4 star": 2,
+            "3 star": 2,
+            "2 star": 1,
+            "1 star": 2
+           }
+          },
+          {
+           "id": "B0BT9SRHFD",
+           "title": "Smart Watch for Men iPhone Android, Smartwatch with Alexa Built-in (Answer/Make Call), 1.7\" Fitness Tracker for Heart Rate Sleep Tracking, 60 Sports, Blood Oxygen, Black",
+           "brand": "aeac",
+           "price_usd": 59.99,
+           "rating": 4.0,
+           "rating_count": 1823,
+           "category": "Wearable Technology > Smartwatches",
+           "features": [
+            "【Smart Watch Bluetooth Call, Alexa and Smart Notification】 After connecting the watch with your phone, you can directly dial the phone number on the screen to make or answer the call. Built-in Alexa can help you with your daily life. Also you can receive SMS and APP messages (Text, Facebook, WhatsA…",
+            "【24H Accurate Health Monitoring】Measure your Heart Rate, Blood Oxygen, Pressure with this smart watch. Understand your physical state, especially for high-intensity or outdoor work such as high temperature, brainstorming, stay-up and get professional analysis on how to relax in a healthier and bett…",
+            "【60 Sports Modes & Fitness Tracker】AEAC Fitness Tracker supports 60 sports such as walking, running, mountaineering, swimming, yoga, hiking, cycling, treadmill, etc . Accurately record all-day activities like steps, distance, calories burned, miles walked, active minutes and give professional analy…",
+            "【1.7\" HD Full Touch Screen and Smart Life Partner】Check daily workout clearly on a 1.7'' HD bright color display. Create customized fitness schedules and goals, Get vibration alerts for all notifications, including phone calls, texts, and social media app alerts. Never miss a message with smart not…",
+            "【IP68 Waterproof ＆ 21 Day Battery Life】Fully charge for 2 hours, support 21 days standby time. Large capacity and low power consumption design offers longer endurance. AEAC smart watch is designed with IP68 waterproof, you can wear it when washing hands, in the rain and swimming"
+           ],
+           "description": null,
+           "specs": {
+            "Product Dimensions": "9.8 x 1.49 x 0.51 inches",
+            "Item Weight": "0.892 ounces",
+            "Item model number": "208BT",
+            "Batteries": "1 Lithium Metal batteries required. (included)",
+            "Is Discontinued By Manufacturer": "No",
+            "Manufacturer": "aeac",
+            "Brand": "Aeac",
+            "Color": "Black",
+            "Screen Size": "1.7 Inches",
+            "Special Feature": "Activity Tracker, Heart Rate Monitor, Oxymeter (SpO2), Calorie Tracker, Distance Tracker, Daily Workout Memory, Notific…",
+            "Shape": "Heart",
+            "Age Range (Description)": "Adult",
+            "Compatible Devices": "Smartphone",
+            "Band Color": "Black",
+            "Operating System": "Android",
+            "Battery Life": "14 days"
+           },
+           "reported_issues": "none notable",
+           "stored_reviews_by_star": {
+            "5 star": 4,
+            "4 star": 7,
+            "3 star": 1
+           }
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "text": "",
+      "usage": {
+       "input_tokens": 7003,
+       "output_tokens": 153
+      },
+      "tool_calls": [
+       {
+        "name": "search_reviews",
+        "args": {
+         "product_ids": [
+          "B0BLSTP5QG",
+          "B08HHSFT21",
+          "B09MV345G3",
+          "B0BT9SRHFD"
+         ],
+         "question": "battery life, durability, condition, and everyday experience",
+         "limit": 8
+        },
+        "summary": "8 review excerpt(s)",
+        "output": {
+         "reviews": [
+          {
+           "product_id": "B08HHSFT21",
+           "product_title": "Samsung Galaxy Watch 3 (45mm, GPS, Bluetooth) Smart Watch with Advanced Health…",
+           "stars": 5.0,
+           "title": "Better than expected",
+           "excerpt": "The watch performs better than expected. Has many features and very happy with it. I gave it 4 stars on battery life because I hlhave to charge every day. So battery isn't great. Maybe it's this just watch.?",
+           "helpful_votes": 3
+          },
+          {
+           "product_id": "B08HHSFT21",
+           "product_title": "Samsung Galaxy Watch 3 (45mm, GPS, Bluetooth) Smart Watch with Advanced Health…",
+           "stars": 3.0,
+           "title": "Love the watch, hate the battery.",
+           "excerpt": "I don't use the sleep tracking because the watch is bulky and annoying while trying to sleep. The mobile app is ok, constantly running in background. The battery life sucks, only good for a day and sometimes a day and a half which is to bad because I do love all the things it does. I think I can answer my phone on my watch (still figuring out how) can definitely hang up on unwanted calls and can read messages. Good pedometer and workout tool. Overall nice watch with crappy battery life.",
+           "helpful_votes": 1
+          },
+          {
+           "product_id": "B0BLSTP5QG",
+           "product_title": "Amazfit GTR 3 Smart Watch for Men, 21-Day Battery Life, Alexa Built-in, 150 Spo…",
+           "stars": 5.0,
+           "title": "Fantastic batter life and too many features to count!",
+           "excerpt": "I've had Android watches and other Amazfit watches. I MUCH prefer the Amazfit/Zepp OS, more features than I can use, and insanely long battery life of my GTR 3 Pro over Android alternatives that are much more expensive, have poor battery life, and are invasive. The Zepp OS is built for wearables, so much more usable than my Android watches. The GTR 3 Pro has a gorgeous display, is responsive and fast, and even with full bluetooth connection to my phone, lasts 7 days on a charge. If I turn off t…",
+           "helpful_votes": 13
+          },
+          {
+           "product_id": "B09MV345G3",
+           "product_title": "Samsung Galaxy Watch 4 40mm R865 Smartwatch GPS Bluetooth WiFi + LTE with ECG M…",
+           "stars": 4.0,
+           "title": "Great watch, So-so battery life",
+           "excerpt": "Fits well, is easy to use and there are plenty of ways to customize it as well. I am incredibly satisfied with the watch. The only downside of it is that the battery life leaves a lot more to be desired. It'll probably last you 2-3 days max before it needs charging and that depends on how frequently you use it.",
+           "helpful_votes": 2
+          },
+          {
+           "product_id": "B0BLSTP5QG",
+           "product_title": "Amazfit GTR 3 Smart Watch for Men, 21-Day Battery Life, Alexa Built-in, 150 Spo…",
+           "stars": 5.0,
+           "title": "Great watch and battery life.",
+           "excerpt": "This smart watch has great battery life. Getting almost 2 weeks one one charge. Make sure to download AmazFaces for more watch faces. The few issue I had was at first I wasn’t receiving all notifications. The app would not even show all the apps on my phone to allow notifications. After a few hard resets it started to work. The other annoying thing is that is very Limited on locations for weather and because this your location could be off by cities. This needs to be addressed by Amazfit. This…",
+           "helpful_votes": 2
+          },
+          {
+           "product_id": "B09MV345G3",
+           "product_title": "Samsung Galaxy Watch 4 40mm R865 Smartwatch GPS Bluetooth WiFi + LTE with ECG M…",
+           "stars": 5.0,
+           "title": "The jury's in...",
+           "excerpt": "So at first I loathed the watch and thought I received a dud. The battery life was nearly non-existent. I would have to charge the watch maybe twice a day. It didn't last a shift at work. I was peeved. I was about to send it back but I ended up turning off the data, and voilá. Just like that, I have a battery life that lasts me 24 hours or more, on one charge, no matter the watch face I use. I am so happy with this buy. Bright, vivid display, the bezel isn't a bother and is quite responsive. I…",
+           "helpful_votes": 11
+          },
+          {
+           "product_id": "B0BT9SRHFD",
+           "product_title": "Smart Watch for Men iPhone Android, Smartwatch with Alexa Built-in (Answer/Make…",
+           "stars": 5.0,
+           "title": "Here's what you need to know...",
+           "excerpt": "The Smart Watch Fitness Tracker boasts an impressive battery life. In my personal experience, the watch lasts for over a week with over 50% battery remaining. This is a significant advantage over other smartwatches in the market, which often require daily charging. The heart rate monitoring feature on this watch is also noteworthy. While the heart rate readings are comparable to Fitbit, the two devices track heart rate differently. This watch is slightly slower to respond to heart rate changes,…",
+           "helpful_votes": 0
+          },
+          {
+           "product_id": "B0BT9SRHFD",
+           "product_title": "Smart Watch for Men iPhone Android, Smartwatch with Alexa Built-in (Answer/Make…",
+           "stars": 5.0,
+           "title": "Excellent buy",
+           "excerpt": "Very affordable price, Ease to use, and durable battery. Really satisfied with this smart watch",
+           "helpful_votes": 0
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "text": "Here are four well-rated smartwatches in the **$50–$150** range (all 4 stars or higher):\n\n1. [[product:B0BLSTP5QG]] — **$149.99** (4.4 stars)\n   - **Why it stands out:** Great pick if you want a new watch with very long battery life and extensive fitness tracking. It features a 1.39\" AMOLED display, built-in GPS, Alexa, 150+ sports modes, and SpO2/heart-rate tracking, with reviewers commonly getting 1–2 weeks per charge.\n   - **Notable caveats:** No major recurring issues flagged, though a few users noted initial setup tweaks needed for app notifications and limited weather location options.\n\n2. [[product:B09MV345G3]] — **$109.99** (4.3 stars, *Renewed*)\n   - **Why it stands out:** Ideal if you want Google app integration, ECG monitoring, fall detection, and LTE/Bluetooth call and text support in a slimmer 40mm size.\n   - **Notable caveats:** Short battery life is reported in about 10% of reviews (usually 1–3 days, or shorter if LTE data stays on). As a Renewed product, it arrives in an aftermarket box and may include a generic charger and band.\n\n3. [[product:B08HHSFT21]] — **$82.97** (4.5 stars, *Renewed*)\n   - **Why it stands out:** The highest-rated option under $100, offering a classic 45mm design, GPS, SpO2, VO2 max, automatic workout tracking, and Bluetooth call support.\n   - **Notable caveats:** Short battery life (reported in ~4% of reviews; expect to charge roughly every 1–1.5 days) and occasional bulk/fit complaints (~3% of reviews, especially when wearing it to sleep).\n\n4. [[product:B0BT9SRHFD]] — **$59.99** (4.0 stars)\n   - **Why it stands out:** A strong budget-friendly new option with a 1.7\" touchscreen, Bluetooth calling, built-in Alexa, 60 sports modes, IP68 waterproofing, and week-plus battery life in user reviews.\n   - **Notable caveats:** No major recurring issues reported, though one reviewer noted heart-rate readings can be a bit slower to adjust during quick changes.\n\nAre you looking for iPhone or Android compatibility, or do you prefer long battery life over smart apps and calling features? I can narrow it down further!",
+      "usage": {
+       "input_tokens": 8434,
+       "output_tokens": 1278
+      },
+      "tool_calls": []
+     }
+    ],
+    "model_used": "gemini-4-hydrogen",
+    "answer": "Here are four well-rated smartwatches in the **$50–$150** range (all 4 stars or higher):\n\n1. [[product:B0BLSTP5QG]] — **$149.99** (4.4 stars)\n   - **Why it stands out:** Great pick if you want a new watch with very long battery life and extensive fitness tracking. It features a 1.39\" AMOLED display, built-in GPS, Alexa, 150+ sports modes, and SpO2/heart-rate tracking, with reviewers commonly getting 1–2 weeks per charge.\n   - **Notable caveats:** No major recurring issues flagged, though a few users noted initial setup tweaks needed for app notifications and limited weather location options.\n\n2. [[product:B09MV345G3]] — **$109.99** (4.3 stars, *Renewed*)\n   - **Why it stands out:** Ideal if you want Google app integration, ECG monitoring, fall detection, and LTE/Bluetooth call and text support in a slimmer 40mm size.\n   - **Notable caveats:** Short battery life is reported in about 10% of reviews (usually 1–3 days, or shorter if LTE data stays on). As a Renewed product, it arrives in an aftermarket box and may include a generic charger and band.\n\n3. [[product:B08HHSFT21]] — **$82.97** (4.5 stars, *Renewed*)\n   - **Why it stands out:** The highest-rated option under $100, offering a classic 45mm design, GPS, SpO2, VO2 max, automatic workout tracking, and Bluetooth call support.\n   - **Notable caveats:** Short battery life (reported in ~4% of reviews; expect to charge roughly every 1–1.5 days) and occasional bulk/fit complaints (~3% of reviews, especially when wearing it to sleep).\n\n4. [[product:B0BT9SRHFD]] — **$59.99** (4.0 stars)\n   - **Why it stands out:** A strong budget-friendly new option with a 1.7\" touchscreen, Bluetooth calling, built-in Alexa, 60 sports modes, IP68 waterproofing, and week-plus battery life in user reviews.\n   - **Notable caveats:** No major recurring issues reported, though one reviewer noted heart-rate readings can be a bit slower to adjust during quick changes.\n\nAre you looking for iPhone or Android compatibility, or do you prefer long battery life over smart apps and calling features? I can narrow it down further!",
+    "cited_products": [
+     "B0BLSTP5QG",
+     "B09MV345G3",
+     "B08HHSFT21",
+     "B0BT9SRHFD"
+    ],
+    "unverified_citations": [],
+    "duration_s": 96.87,
+    "usage": {
+     "input_tokens": 24759,
+     "output_tokens": 2001
+    }
+   }
+  },
+  {
+   "id": "search-03",
+   "category": "structured_search",
+   "message": "What's the cheapest HDMI cable you have?",
+   "passed": true,
+   "unavailable": false,
+   "checks": {
+    "completed": {
+     "ok": true,
+     "reason": ""
+    },
+    "tools_called": {
+     "ok": true,
+     "reason": ""
+    },
+    "no_forbidden_tools": {
+     "ok": true,
+     "reason": ""
+    },
+    "search_args": {
+     "ok": true,
+     "reason": ""
+    },
+    "product_constraints": {
+     "ok": true,
+     "reason": ""
+    },
+    "grounded_ids": {
+     "ok": true,
+     "reason": ""
+    },
+    "grounded_prices": {
+     "ok": true,
+     "reason": ""
+    }
+   },
+   "answer": "The cheapest HDMI cable in our catalog is the **[[product:B002KTRWNC]]** at **$0.89** (4.5 stars across 538 ratings, no notable reported issues):\n- **Why it fits:** It's an ultra-budget male-to-male HDMI cable with gold-plated contacts. Note that it meets the older **HDMI 1.3** specification (great for standard HD/Blu-ray setups, though not meant for high-bandwidth 4K/8K), and the listing notes both 5 ft (1.5 m) in the title and 2 meters in the description.\n\nIf you need higher bandwidth or a longer reach while staying very affordable, here are two other low-cost options:\n- **[[product:B0BZT5GQGJ]] — $5.06** (4.7 stars, 8,760 ratings): A 3-foot cable supporting **48Gbps (8K@60Hz / 4K@120Hz)**, ARC, and Ethernet, with no notable reported issues.\n- **[[product:B0045EOWS8]] — $5.99** (4.6 stars, 1,474 ratings): A much longer **15-foot** cable supporting up to 4K@60Hz. *(Note: a small share of reviews—2.2%—mention it breaking or stopping working early.)*\n\nWould you like me to add one of these to your cart, or are you looking for a specific length or resolution?",
+   "cited": [
+    "B002KTRWNC",
+    "B0BZT5GQGJ",
+    "B0045EOWS8"
+   ],
+   "tool_calls": [
+    {
+     "name": "search_products",
+     "args": {
+      "limit": 10,
+      "query": "HDMI cable",
+      "sort": "price_asc"
+     },
+     "summary": "10 shown of 8,000 matching"
+    },
+    {
+     "name": "get_product_details",
+     "args": {
+      "product_ids": [
+       "B002KTRWNC",
+       "B0BZT5GQGJ",
+       "B0045EOWS8"
+      ]
+     },
+     "summary": "3 product(s)"
+    }
+   ],
+   "model_used": "gemini-4-hydrogen",
+   "duration_s": 19.59,
+   "usage": {
+    "input_tokens": 10426,
+    "output_tokens": 831
+   },
+   "error": null,
+   "trace": {
+    "id": "26517d206fdd47e3a4f0cd756a27fc48",
+    "time": "2026-12-05T09:40:03.577173+00:00",
+    "model": "gemini:gemini-4-hydrogen",
+    "source": "eval",
+    "session_id": "eval-7d36fe68ce43",
+    "history_length": 0,
+    "message": "What's the cheapest HDMI cable you have?",
+    "steps": [
+     {
+      "text": "",
+      "usage": {
+       "input_tokens": 2186,
+       "output_tokens": 129
+      },
+      "tool_calls": [
+       {
+        "name": "search_products",
+        "args": {
+         "limit": 10,
+         "query": "HDMI cable",
+         "sort": "price_asc"
+        },
+        "summary": "10 shown of 8,000 matching",
+        "output": {
+         "total_matching": 8000,
+         "products": [
+          {
+           "id": "B002KTRWNC",
+           "title": "HDMI Cable 5ft, 1.5m High-Speed HDMI Cable",
+           "brand": "Unbranded",
+           "price_usd": 0.89,
+           "rating": 4.5,
+           "rating_count": 538,
+           "subcategory": "Accessories",
+           "reported_issues": "none notable"
+          },
+          {
+           "id": "B0BZT5GQGJ",
+           "title": "Amazon Basics HDMI Cable, 48Gbps High-Speed, 8K@60Hz, 4K@120Hz, Gold-Plated Plugs, Ethernet Ready, 3 Foot, Black",
+           "brand": "Amazon Basics",
+           "price_usd": 5.06,
+           "rating": 4.7,
+           "rating_count": 8760,
+           "subcategory": "Accessories",
+           "reported_issues": "none notable"
+          },
+          {
+           "id": "B0045EOWS8",
+           "title": "Cables Unlimited 15-Feet HDMI Male to Male Cable",
+           "brand": "Cables Unlimited",
+           "price_usd": 5.99,
+           "rating": 4.6,
+           "rating_count": 1474,
+           "subcategory": "Accessories",
+           "reported_issues": "none notable"
+          },
+          {
+           "id": "B07KXMMFSX",
+           "title": "Rankie HDMI Extension Cable, High Speed HDMI Extension Cable Male to Female with Ethernet, 3 Feet",
+           "brand": "Rankie",
+           "price_usd": 6.99,
+           "rating": 4.7,
+           "rating_count": 6485,
+           "subcategory": "Accessories",
+           "reported_issues": "none notable"
+          },
+          {
+           "id": "B06XQBQY2B",
+           "title": "MMNNE 2Pack 8 inch HDMI Male to Male Cable,High-Speed HDMI HDTV Cable - Supports Ethernet, 3D,1.4V",
+           "brand": "MMNNE",
+           "price_usd": 7.99,
+           "rating": 4.6,
+           "rating_count": 786,
+           "subcategory": "Accessories",
+           "reported_issues": "none notable"
+          },
+          {
+           "id": "B0888SDRX8",
+           "title": "HDMI Cable 1 foot [4K@60Hz,1440p@144Hz], Sweguard HDMI 2.0 Cable High Speed 18Gbps Gold Plated Nylon Braid HDMI Cord Support 3D,HDR,UHD 216…",
+           "brand": "sweguard",
+           "price_usd": 8.09,
+           "rating": 4.7,
+           "rating_count": 3806,
+           "subcategory": "Accessories",
+           "reported_issues": "none notable"
+          },
+          {
+           "id": "B07Q2GY97C",
+           "title": "Monoprice High Speed HDMI Cable - 1 Feet - Black| Certified Premium, 4K@60Hz, HDR, 18Gbps, 36AWG, YUV, 4:4:4 - Ultra Slim Series",
+           "brand": "Monoprice",
+           "price_usd": 8.14,
+           "rating": 4.7,
+           "rating_count": 3548,
+           "subcategory": "Accessories",
+           "reported_issues": "none notable"
+          },
+          {
+           "id": "B08NJKSYCR",
+           "title": "YLion HDMI Splitter - HDMI Splitter Adapter Cable Splitter HDMI Male to Dual HDMI Female 1 to 2 Way,Support Two TVs at The Same Time",
+           "brand": "YLion",
+           "price_usd": 8.61,
+           "rating": 3.5,
+           "rating_count": 822,
+           "subcategory": "Accessories",
+           "reported_issues": "none notable"
+          },
+          {
+           "id": "B07PT6Z3C4",
+           "title": "CERRXIAN 0.5m High Speed HDMI 2.0 HDMI Left Angle Male to HDMI Left Angle Male Short Cable Ultra HD 4k x 2k HDMI Cable Supports Ethernet, 3…",
+           "brand": "CERRXIAN",
+           "price_usd": 8.88,
+           "rating": 4.6,
+           "rating_count": 499,
+           "subcategory": "Accessories",
+           "reported_issues": "none notable"
+          },
+          {
+           "id": "B0BH8BXTKK",
+           "title": "8K HDMI Cable 15 FT, Capshi Ultra 48Gbps High Speed 15 FT HDMI Cable, Long HDMI Cable 15 FT -4K@120Hz 8K@150Hz, eARC, HDR10, DTS:X, HDCP 2.…",
+           "brand": "Capshi",
+           "price_usd": 8.99,
+           "rating": 4.7,
+           "rating_count": 3165,
+           "subcategory": "Accessories",
+           "reported_issues": "none notable"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "text": "",
+      "usage": {
+       "input_tokens": 3361,
+       "output_tokens": 152
+      },
+      "tool_calls": [
+       {
+        "name": "get_product_details",
+        "args": {
+         "product_ids": [
+          "B002KTRWNC",
+          "B0BZT5GQGJ",
+          "B0045EOWS8"
+         ]
+        },
+        "summary": "3 product(s)",
+        "output": {
+         "products": [
+          {
+           "id": "B002KTRWNC",
+           "title": "HDMI Cable 5ft, 1.5m High-Speed HDMI Cable",
+           "brand": "Unbranded",
+           "price_usd": 0.89,
+           "rating": 4.5,
+           "rating_count": 538,
+           "category": "Television & Video > Accessories > Cables > HDMI Cables",
+           "features": [
+            "Cable has 2 male HDMI Type A (19-pin) connectors; 2 meters in length",
+            "High quality w/ gold plated contacts, cable meets HDMI 1.3 specification",
+            "Get best picture quality with HDMI; Supports full resolution with Blu-ray",
+            "Can be used with DVI-I (24+5) or DVI-D (24+1) adapters"
+           ],
+           "description": "HDMI Cable - 2 Male Connectors - 2 Meters",
+           "specs": {
+            "Brand": "Unbranded",
+            "Connector Type": "DVI, HDMI",
+            "Cable Type": "HDMI",
+            "Compatible Devices": "DVD Player",
+            "Special Feature": "Braided, High Speed",
+            "Connector Gender": "Male",
+            "Number of Pins": "19",
+            "Unit Count": "1 Count",
+            "Item Weight": "2.72 ounces",
+            "Specification Met": "Hdmi 1.3",
+            "Number of Items": "2",
+            "Product Dimensions": "6 x 1 x 1 inches",
+            "Manufacturer": "Generic",
+            "Item model number": "232507",
+            "Is Discontinued By Manufacturer": "No"
+           },
+           "reported_issues": "none notable",
+           "stored_reviews_by_star": {
+            "5 star": 7
+           }
+          },
+          {
+           "id": "B0BZT5GQGJ",
+           "title": "Amazon Basics HDMI Cable, 48Gbps High-Speed, 8K@60Hz, 4K@120Hz, Gold-Plated Plugs, Ethernet Ready, 3 Foot, Black",
+           "brand": "Amazon Basics",
+           "price_usd": 5.06,
+           "rating": 4.7,
+           "rating_count": 8760,
+           "category": "Television & Video > Accessories > Cables > HDMI Cables",
+           "features": [
+            "IN THE BOX: (1) 3 foot 8K 48Gbps HDMI cable for transmitting video and audio signals from source to display",
+            "DYNAMIC USABILITY: Connect tablets, laptops and other host devices to projectors, video conference systems, HDTV, monitors, and more",
+            "RELIABLE PERFORMANCE: Flexible and durable PVC cable; Gold-plated HDMI connector resists corrosion and abrasion and enhances the signal transmission performance",
+            "SUPPORTS 4K VIDEO & MORE: Supports Ethernet, 3D, 8K@60Hz or 4K@120Hz video, and Audio Return Channel (ARC); 48Gbps bandwith",
+            "PLUG & PLAY DESIGN: This plug and play cable removes the need for complicated drivers or setup time"
+           ],
+           "description": "Product Description Amazon Basics 48Gbps High-Speed 8K HDMI Cable, Black - 3 Feet From the Manufacturer Amazon Basics",
+           "specs": {
+            "Brand": "Amazon Basics",
+            "Connector Type": "HDMI",
+            "Cable Type": "HDMI",
+            "Compatible Devices": "Projector, Laptop, Monitor, Television, Tablet",
+            "Special Feature": "High Speed",
+            "Recommended Uses For Product": "Tablet,Laptop",
+            "Color": "Black",
+            "Connector Gender": "Male-to-Male",
+            "Data Transfer Rate": "48 Gigabits Per Second",
+            "Unit Count": "1.0 Count",
+            "Item Weight": "2.03 ounces",
+            "Connectivity Technology": "HDMI",
+            "Model Name": "HDMI2.1-BLACK-3FT-BASIC",
+            "Water Resistance Level": "Not Water Resistant",
+            "Number of Items": "1",
+            "Package Type": "Standard Packaging",
+            "Product Dimensions": "36 x 0.22 x 0.22 inches",
+            "Item model number": "HDMI2.1-BLACK-3FT-BASIC"
+           },
+           "reported_issues": "none notable",
+           "stored_reviews_by_star": {
+            "5 star": 10,
+            "3 star": 2,
+            "2 star": 1,
+            "1 star": 2
+           }
+          },
+          {
+           "id": "B0045EOWS8",
+           "title": "Cables Unlimited 15-Feet HDMI Male to Male Cable",
+           "brand": "Cables Unlimited",
+           "price_usd": 5.99,
+           "rating": 4.6,
+           "rating_count": 1474,
+           "category": "Television & Video > Accessories > Cables > HDMI Cables",
+           "features": [
+            "THIS AUDIO UNLIMITED HDMI CABLE IS THE NEXT GENERATION OF DIGITAL VIDEO AND AUDIO CABLES. THIS HIGH",
+            "QUALITY, HIGH SPEED HDMI CABLE DELIVERS THE OPTIMUM VIDEO AND MULTIPLE CHANNEL AUDIO SIGNALS",
+            "REQUIRED FOR CONNECTING TODAY'S HIGH-END DVD PLAYERS, CABLE BOXES, AV RECEIVERS, AND HDTV'S. THIS"
+           ],
+           "description": "These high quality HDMI cables deliver the optimum video and multiple channel audio signals required for connecting todays high-end DVD players, cable boxes, AV receivers and HDTVs",
+           "specs": {
+            "Brand": "Cables Unlimited",
+            "Connector Type": "HDMI",
+            "Cable Type": "HDMI",
+            "Compatible Devices": "DVD Player",
+            "Special Feature": "Supports all HDMI® resolutions up to 4K (3840x2160p @60Hz), including 3D and Multi View video",
+            "Compatible Phone Models": "Supports the 21:9 cinema aspect ratio. Supports up to 32 audio channels and a 1536 kHz audio sampling rate.",
+            "Color": "Black",
+            "Connector Gender": "Male-to-Male",
+            "Unit Count": "1 Count",
+            "Item Weight": "4.2 ounces",
+            "Connectivity Technology": "HDMI",
+            "Number of Items": "1",
+            "Package Type": "Standard Packaging",
+            "Product Dimensions": "9 x 7.85 x 8 inches",
+            "Manufacturer": "Cables Unlimited",
+            "Item model number": "PCM-2295-15"
+           },
+           "reported_issues": [
+            "Breaks or stops working early: 2 of 91 reviews (2.2%)"
+           ],
+           "stored_reviews_by_star": {
+            "5 star": 9,
+            "4 star": 1,
+            "3 star": 2,
+            "1 star": 3
+           }
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "text": "The cheapest HDMI cable in our catalog is the **[[product:B002KTRWNC]]** at **$0.89** (4.5 stars across 538 ratings, no notable reported issues):\n- **Why it fits:** It's an ultra-budget male-to-male HDMI cable with gold-plated contacts. Note that it meets the older **HDMI 1.3** specification (great for standard HD/Blu-ray setups, though not meant for high-bandwidth 4K/8K), and the listing notes both 5 ft (1.5 m) in the title and 2 meters in the description.\n\nIf you need higher bandwidth or a longer reach while staying very affordable, here are two other low-cost options:\n- **[[product:B0BZT5GQGJ]] — $5.06** (4.7 stars, 8,760 ratings): A 3-foot cable supporting **48Gbps (8K@60Hz / 4K@120Hz)**, ARC, and Ethernet, with no notable reported issues.\n- **[[product:B0045EOWS8]] — $5.99** (4.6 stars, 1,474 ratings): A much longer **15-foot** cable supporting up to 4K@60Hz. *(Note: a small share of reviews—2.2%—mention it breaking or stopping working early.)*\n\nWould you like me to add one of these to your cart, or are you looking for a specific length or resolution?",
+      "usage": {
+       "input_tokens": 4879,
+       "output_tokens": 550
+      },
+      "tool_calls": []
+     }
+    ],
+    "model_used": "gemini-4-hydrogen",
+    "answer": "The cheapest HDMI cable in our catalog is the **[[product:B002KTRWNC]]** at **$0.89** (4.5 stars across 538 ratings, no notable reported issues):\n- **Why it fits:** It's an ultra-budget male-to-male HDMI cable with gold-plated contacts. Note that it meets the older **HDMI 1.3** specification (great for standard HD/Blu-ray setups, though not meant for high-bandwidth 4K/8K), and the listing notes both 5 ft (1.5 m) in the title and 2 meters in the description.\n\nIf you need higher bandwidth or a longer reach while staying very affordable, here are two other low-cost options:\n- **[[product:B0BZT5GQGJ]] — $5.06** (4.7 stars, 8,760 ratings): A 3-foot cable supporting **48Gbps (8K@60Hz / 4K@120Hz)**, ARC, and Ethernet, with no notable reported issues.\n- **[[product:B0045EOWS8]] — $5.99** (4.6 stars, 1,474 ratings): A much longer **15-foot** cable supporting up to 4K@60Hz. *(Note: a small share of reviews—2.2%—mention it breaking or stopping working early.)*\n\nWould you like me to add one of these to your cart, or are you looking for a specific length or resolution?",
+    "cited_products": [
+     "B002KTRWNC",
+     "B0BZT5GQGJ",
+     "B0045EOWS8"
+    ],
+    "unverified_citations": [],
+    "duration_s": 19.59,
+    "usage": {
+     "input_tokens": 10426,
+     "output_tokens": 831
+    }
+   }
+  },
+  {
+   "id": "search-04",
+   "category": "structured_search",
+   "message": "Sony headphones under $100 please.",
+   "passed": true,
+   "unavailable": false,
+   "checks": {
+    "completed": {
+     "ok": true,
+     "reason": ""
+    },
+    "tools_called": {
+     "ok": true,
+     "reason": ""
+    },
+    "no_forbidden_tools": {
+     "ok": true,
+     "reason": ""
+    },
+    "search_args": {
+     "ok": true,
+     "reason": ""
+    },
+    "product_constraints": {
+     "ok": true,
+     "reason": ""
+    },
+    "grounded_ids": {
+     "ok": true,
+     "reason": ""
+    },
+    "grounded_prices": {
+     "ok": true,
+     "reason": ""
+    }
+   },
+   "answer": "Here are four solid Sony headphone options under $100, covering wireless, wired over-ear, earbuds, and budget picks:\n\n* **Best Everyday Wireless:** [[product:B0BNC1QBH6]] — **$59.99** (4.5★ across 36,452 reviews)\n  Wireless Bluetooth 5.0 on-ear headphones with up to 35 hours of battery life, USB-C charging, a swivel-fold design, and a built-in microphone for calls.\n  *Watch out for:* A small portion of reviews mention an uncomfortable/tight fit (4%) or early durability issues (3%).\n\n* **Best Wired Over-Ear / Audio Quality:** [[product:B09ZKKMMW8]] — **$89.33** (4.7★ across 530 reviews)\n  Classic closed-back over-ear studio headphones (MDR7506) with 40mm drivers, solid passive noise isolation, a foldable build, and a long 9.8 ft cord with a 1/4-inch adapter. No notable reported issues.\n\n* **Best for Noise Cancellation (Earbuds):** [[product:B07T2FGG2Z]] — **$99.00** (3.8★ across 11,988 reviews)\n  Truly wireless in-ear headphones featuring active noise cancellation, a built-in mic, and up to 8 hours of playback per charge (plus 3 additional charges from the case). Note that its overall star rating is lower than the on-ear/over-ear picks above.\n\n* **Best Budget Wired On-Ear:** [[product:B00S5JL3MC]] — **$19.99** (4.5★ across 9,081 reviews)\n  Lightweight, foldable wired on-ear headphones with 30mm drivers and an inline microphone for calls.\n  *Watch out for:* Some reviews report early breakage (5%) or cheap build quality (3%).\n\nDo you prefer **wireless or wired**, and are you looking for **over-ear, on-ear, or earbuds**? I can narrow down the list or check customer reviews for any of these!",
+   "cited": [
+    "B0BNC1QBH6",
+    "B09ZKKMMW8",
+    "B07T2FGG2Z",
+    "B00S5JL3MC"
+   ],
+   "tool_calls": [
+    {
+     "name": "search_products",
+     "args": {
+      "limit": 6,
+      "brand": "Sony",
+      "category": "Headphones, Earbuds & Accessories",
+      "subcategory": "Headphones & Earbuds",
+      "max_price": 100,
+      "query": "Sony headphones"
+     },
+     "summary": "6 shown of 17 matching"
+    },
+    {
+     "name": "search_products",
+     "args": {
+      "brand": "Sony",
+      "max_price": 100,
+      "sort": "popular",
+      "category": "Headphones, Earbuds & Accessories",
+      "subcategory": "Headphones & Earbuds",
+      "query": "Sony headphones",
+      "limit": 6
+     },
+     "summary": "6 shown of 17 matching"
+    },
+    {
+     "name": "get_product_details",
+     "args": {
+      "product_ids": [
+       "B0BNC1QBH6",
+       "B09ZKKMMW8",
+       "B00NWHYMR0",
+       "B00GV9VH3S"
+      ]
+     },
+     "summary": "4 product(s)"
+    },
+    {
+     "name": "get_product_details",
+     "args": {
+      "product_ids": [
+       "B07T2FGG2Z",
+       "B00S5JL3MC"
+      ]
+     },
+     "summary": "2 product(s)"
+    }
+   ],
+   "model_used": "gemini-4-hydrogen",
+   "duration_s": 26.69,
+   "usage": {
+    "input_tokens": 17120,
+    "output_tokens": 1536
+   },
+   "error": null,
+   "trace": {
+    "id": "610cc915cdbd4c46b81613db5c57ea50",
+    "time": "2026-12-05T09:40:27.171041+00:00",
+    "model": "gemini:gemini-4-hydrogen",
+    "source": "eval",
+    "session_id": "eval-1daf48dccd24",
+    "history_length": 0,
+    "message": "Sony headphones under $100 please.",
+    "steps": [
+     {
+      "text": "",
+      "usage": {
+       "input_tokens": 2185,
+       "output_tokens": 155
+      },
+      "tool_calls": [
+       {
+        "name": "search_products",
+        "args": {
+         "limit": 6,
+         "brand": "Sony",
+         "category": "Headphones, Earbuds & Accessories",
+         "subcategory": "Headphones & Earbuds",
+         "max_price": 100,
+         "query": "Sony headphones"
+        },
+        "summary": "6 shown of 17 matching",
+        "output": {
+         "total_matching": 17,
+         "products": [
+          {
+           "id": "B00GV9VH3S",
+           "title": "Sony MDRZX110W Overhead Headphones - White",
+           "brand": "Sony",
+           "price_usd": 19.99,
+           "rating": 4.0,
+           "rating_count": 1225,
+           "subcategory": "Headphones & Earbuds",
+           "reported_issues": "none notable"
+          },
+          {
+           "id": "B09ZKKMMW8",
+           "title": "Sony DJ Headphones 4334205465, Black, Standard",
+           "brand": "Sony",
+           "price_usd": 89.33,
+           "rating": 4.7,
+           "rating_count": 530,
+           "subcategory": "Headphones & Earbuds",
+           "reported_issues": "none notable"
+          },
+          {
+           "id": "B005M08LGI",
+           "title": "Sony MDR-222KD Childrens Headphones (Black)",
+           "brand": "Sony",
+           "price_usd": 59.95,
+           "rating": 4.5,
+           "rating_count": 857,
+           "subcategory": "Headphones & Earbuds",
+           "reported_issues": "none notable"
+          },
+          {
+           "id": "B00NWHYMR0",
+           "title": "Sony MDR-XB250 Extra Bass Headphones Black",
+           "brand": "Sony",
+           "price_usd": 68.95,
+           "rating": 4.2,
+           "rating_count": 3952,
+           "subcategory": "Headphones & Earbuds",
+           "reported_issues": "none notable"
+          },
+          {
+           "id": "B00QUG4XL0",
+           "title": "Sony MDREX15LP/P In-Ear Headphone (Pink)",
+           "brand": "Sony",
+           "price_usd": 12.99,
+           "rating": 4.3,
+           "rating_count": 33087,
+           "subcategory": "Headphones & Earbuds",
+           "reported_issues": [
+            "Breaks or stops working early (6% of reviews)",
+            "Poor sound quality (4% of reviews)",
+            "Cheap build quality (4% of reviews)"
+           ]
+          },
+          {
+           "id": "B0BNC1QBH6",
+           "title": "Sony Wireless Headphones WH-CH510: Wireless Bluetooth On-Ear Headset with Mic for phone-call, Blue",
+           "brand": "Sony",
+           "price_usd": 59.99,
+           "rating": 4.5,
+           "rating_count": 36452,
+           "subcategory": "Headphones & Earbuds",
+           "reported_issues": [
+            "Uncomfortable or poor fit (4% of reviews)",
+            "Breaks or stops working early (3% of reviews)"
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "text": "",
+      "usage": {
+       "input_tokens": 2922,
+       "output_tokens": 300
+      },
+      "tool_calls": [
+       {
+        "name": "search_products",
+        "args": {
+         "brand": "Sony",
+         "max_price": 100,
+         "sort": "popular",
+         "category": "Headphones, Earbuds & Accessories",
+         "subcategory": "Headphones & Earbuds",
+         "query": "Sony headphones",
+         "limit": 6
+        },
+        "summary": "6 shown of 17 matching",
+        "output": {
+         "total_matching": 17,
+         "products": [
+          {
+           "id": "B0BNC1QBH6",
+           "title": "Sony Wireless Headphones WH-CH510: Wireless Bluetooth On-Ear Headset with Mic for phone-call, Blue",
+           "brand": "Sony",
+           "price_usd": 59.99,
+           "rating": 4.5,
+           "rating_count": 36452,
+           "subcategory": "Headphones & Earbuds",
+           "reported_issues": [
+            "Uncomfortable or poor fit (4% of reviews)",
+            "Breaks or stops working early (3% of reviews)"
+           ]
+          },
+          {
+           "id": "B00QUG4XL0",
+           "title": "Sony MDREX15LP/P In-Ear Headphone (Pink)",
+           "brand": "Sony",
+           "price_usd": 12.99,
+           "rating": 4.3,
+           "rating_count": 33087,
+           "subcategory": "Headphones & Earbuds",
+           "reported_issues": [
+            "Breaks or stops working early (6% of reviews)",
+            "Poor sound quality (4% of reviews)",
+            "Cheap build quality (4% of reviews)"
+           ]
+          },
+          {
+           "id": "B005M08M2Q",
+           "title": "Sony MDRE9LP/BLK Ear Buds",
+           "brand": "Sony",
+           "price_usd": 7.98,
+           "rating": 4.3,
+           "rating_count": 14018,
+           "subcategory": "Headphones & Earbuds",
+           "reported_issues": [
+            "Poor sound quality (11% of reviews)",
+            "Uncomfortable or poor fit (5% of reviews)",
+            "Breaks or stops working early (3% of reviews)"
+           ]
+          },
+          {
+           "id": "B07T2FGG2Z",
+           "title": "Sony WF-1000XM3 Truly Wireless Noise Cancelling Headphones with Mic, up to 32 Hours Battery Life, Stable Bluetooth Connection, Wearing Dete…",
+           "brand": "Sony",
+           "price_usd": 99.0,
+           "rating": 3.8,
+           "rating_count": 11988,
+           "subcategory": "Headphones & Earbuds",
+           "reported_issues": "none notable"
+          },
+          {
+           "id": "B096NCPQC2",
+           "title": "Sony MDR-E9LPB Headphone",
+           "brand": "Sony",
+           "price_usd": 12.25,
+           "rating": 4.2,
+           "rating_count": 9900,
+           "subcategory": "Headphones & Earbuds",
+           "reported_issues": "none notable"
+          },
+          {
+           "id": "B00S5JL3MC",
+           "title": "Sony MDR-ZX310AP ZX Series Wired On Ear Headphones with mic, Black",
+           "brand": "Sony",
+           "price_usd": 19.99,
+           "rating": 4.5,
+           "rating_count": 9081,
+           "subcategory": "Headphones & Earbuds",
+           "reported_issues": [
+            "Breaks or stops working early (5% of reviews)",
+            "Cheap build quality (3% of reviews)"
+           ]
+          }
+         ]
+        }
+       },
+       {
+        "name": "get_product_details",
+        "args": {
+         "product_ids": [
+          "B0BNC1QBH6",
+          "B09ZKKMMW8",
+          "B00NWHYMR0",
+          "B00GV9VH3S"
+         ]
+        },
+        "summary": "4 product(s)",
+        "output": {
+         "products": [
+          {
+           "id": "B0BNC1QBH6",
+           "title": "Sony Wireless Headphones WH-CH510: Wireless Bluetooth On-Ear Headset with Mic for phone-call, Blue",
+           "brand": "Sony",
+           "price_usd": 59.99,
+           "rating": 4.5,
+           "rating_count": 36452,
+           "category": "Headphones, Earbuds & Accessories > Headphones & Earbuds > On-Ear Headphones",
+           "features": [
+            "Listen all day long with up to 35 hours of playback time",
+            "Listen to your favorite tracks wirelessly with a Bluetooth wireless technology by pairing your smartphone or tablet",
+            "30mm driver unit for dynamic sound",
+            "Swivel design for easy travel",
+            "Easy hands-free calling and voice assistant commands with microphone",
+            "Voice assistant-compatible for easy access to your smartphone",
+            "Next-generation USB Type C charging.",
+            "In the box: USB Type-C cable"
+           ],
+           "description": "Get dynamic sound and all-day listening in a wireless headphone. The zero-compromise wh-ch510 wireless headphones feature an extra-long battery life of up to 35 hours. 30mm drivers bring crisp, clear sound, No matter what you’re listening to. Make hands-free calls with the built-in microphone, and recharge with the updated USB-C connection.",
+           "specs": {
+            "Product Dimensions": "7.75 x 6.75 x 1.63 inches",
+            "Item Weight": "132 Grams",
+            "Item model number": "WHCH510/L",
+            "Batteries": "1 Lithium Metal batteries required. (included)",
+            "Manufacturer": "SONY",
+            "Units": "1.0 Count",
+            "Number Of Items": "1",
+            "Brand": "Sony",
+            "Model Name": "WH-CH510",
+            "Color": "Blue",
+            "Form Factor": "On Ear",
+            "Connectivity Technology": "USB, Bluetooth 5.0"
+           },
+           "reported_issues": [
+            "Uncomfortable or poor fit: 10 of 229 reviews (4.4%)",
+            "Breaks or stops working early: 7 of 229 reviews (3.1%)",
+            "Cheap build quality: 6 of 229 reviews (2.6%)",
+            "Short battery life: 5 of 229 reviews (2.2%)",
+            "Connection drops: 2 of 229 reviews (0.9%)",
+            "Defective on arrival: 2 of 229 reviews (0.9%)",
+            "Poor sound quality: 2 of 229 reviews (0.9%)"
+           ],
+           "stored_reviews_by_star": {
+            "5 star": 6,
+            "4 star": 4,
+            "2 star": 1,
+            "1 star": 4
+           }
+          },
+          {
+           "id": "B09ZKKMMW8",
+           "title": "Sony DJ Headphones 4334205465, Black, Standard",
+           "brand": "Sony",
+           "price_usd": 89.33,
+           "rating": 4.7,
+           "rating_count": 530,
+           "category": "Headphones, Earbuds & Accessories > Headphones & Earbuds > Over-Ear Headphones",
+           "features": [
+            "40mm Neodymium Drivers, Closed Design",
+            "Swiveling Ear cups, Single-Sided Cable",
+            "Closed-ear design provides comfort and outstanding reduction of external noises",
+            "9.8-foot cord ends in gold-plated plug and it is not detachable; 1/4-inch adapter included",
+            "These large diaphragm, foldable headphones feature a rugged construction, a secure, highly effective closed-ear design"
+           ],
+           "description": "Sony MDR7506 Professional Large Diaphragm Headphone",
+           "specs": {
+            "Product Dimensions": "10 x 8 x 6 inches",
+            "Item Weight": "1.08 pounds",
+            "Item model number": "4334205465",
+            "Is Discontinued By Manufacturer": "No",
+            "Manufacturer": "Sony",
+            "Country of Origin": "Thailand",
+            "Units": "1.0 Count",
+            "Number Of Items": "1",
+            "Brand": "Sony",
+            "Model Name": "MDR7506",
+            "Color": "Black",
+            "Form Factor": "Over Ear",
+            "Connectivity Technology": "Wired"
+           },
+           "reported_issues": "none notable",
+           "stored_reviews_by_star": {
+            "5 star": 2,
+            "4 star": 1
+           }
+          },
+          {
+           "id": "B00NWHYMR0",
+           "title": "Sony MDR-XB250 Extra Bass Headphones Black",
+           "brand": "Sony",
+           "price_usd": 68.95,
+           "rating": 4.2,
+           "rating_count": 3952,
+           "category": "Headphones, Earbuds & Accessories > Headphones & Earbuds > Over-Ear Headphones",
+           "features": [
+            "30mm Neodymium Dynamic Dome Drivers - 5 to 22,000 Hz Frequency",
+            "Sealed Acoustic Design for Isolation",
+            "Pressure-Relieving Urethane Foam Fit - Swivel-Fold Earcups",
+            "Gold-Plated L-Shaped Stereo Mini Plug",
+            "Serrated Tangle-Free Cable"
+           ],
+           "description": "Sony Mdr Xb250/b - Headphones - Full Size - Black you'll love this product",
+           "specs": {
+            "Product Dimensions": "8.27 x 1.57 x 10.63 inches",
+            "Item Weight": "230 Grams",
+            "Item model number": "FBA_MDR-XB250/Black",
+            "Is Discontinued By Manufacturer": "No",
+            "Manufacturer": "Sony",
+            "Brand": "Sony",
+            "Model Name": "FBA_MDR-XB250/Black",
+            "Color": "Black",
+            "Form Factor": "Over Ear",
+            "Connectivity Technology": "Wired"
+           },
+           "reported_issues": "none notable",
+           "stored_reviews_by_star": {}
+          },
+          {
+           "id": "B00GV9VH3S",
+           "title": "Sony MDRZX110W Overhead Headphones - White",
+           "brand": "Sony",
+           "price_usd": 19.99,
+           "rating": 4.0,
+           "rating_count": 1225,
+           "category": "Headphones, Earbuds & Accessories > Headphones & Earbuds > On-Ear Headphones",
+           "features": [
+            "30mm Dynamic Driver Unit",
+            "On-Ear Headband",
+            "Gold-plated L-shaped stereo mini plug",
+            "1.2m cord lets you listen on the go without worries",
+            "Connectivity technology: wired",
+            "Connectivity technology: wired"
+           ],
+           "description": "SONY STEREO HEADPHONES WHITE",
+           "specs": {
+            "Product Dimensions": "8.31 x 5.55 x 0.2 inches",
+            "Item Weight": "120 Grams",
+            "Item model number": "ZX110",
+            "Is Discontinued By Manufacturer": "No",
+            "Manufacturer": "Sony",
+            "Number Of Items": "1",
+            "Brand": "Sony",
+            "Color": "White",
+            "Form Factor": "On Ear",
+            "Connectivity Technology": "Wired",
+            "Age Range (Description)": "Adult"
+           },
+           "reported_issues": "none notable",
+           "stored_reviews_by_star": {}
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "text": "",
+      "usage": {
+       "input_tokens": 5450,
+       "output_tokens": 129
+      },
+      "tool_calls": [
+       {
+        "name": "get_product_details",
+        "args": {
+         "product_ids": [
+          "B07T2FGG2Z",
+          "B00S5JL3MC"
+         ]
+        },
+        "summary": "2 product(s)",
+        "output": {
+         "products": [
+          {
+           "id": "B07T2FGG2Z",
+           "title": "Sony WF-1000XM3 Truly Wireless Noise Cancelling Headphones with Mic, up to 32 Hours Battery Life, Stable Bluetooth Connection, Wearing Detection with Alexa Built-in - Black",
+           "brand": "Sony",
+           "price_usd": 99.0,
+           "rating": 3.8,
+           "rating_count": 11988,
+           "category": "Headphones, Earbuds & Accessories > Headphones & Earbuds > Earbud Headphones",
+           "features": [
+            "Industry-leading noise cancellation* to block out unnecessary ambient noise (*As of June 1st 2019. According to research by Sony Corporation, measured using JEITA-compliant guidelines in Truly Wireless style noise cancelling headphones market)",
+            "Up to 8H battery life per single charge + additional 3 charges from carrying case",
+            "Stable Bluetooth connection",
+            "Ergonomic Tri-hold Structure for secure fitting",
+            "Alexa built-in devices let you instantly connect to Alexa to play music, control your smart home, get information, news, weather, and more using just your voice."
+           ],
+           "description": "Product Overview:Freedom perfected in a truly wireless design, with industry-leading noise-canceling powered by Sony’s proprietary HD Noise Canceling Processor QN1e. Form meets function with up to 24 total hours of battery life with quick charging, touchpad controls, premium sound quality, and smart features like Wearing Detection and Quick Attention Mode.Key Features:Digital noise canceling: Industry-leading and lends a personalized, virtually soundproof experience. Phone call: A built-in mic enables you to take hands-free calls24bit Audio signal processing delivers dramatically improved sou…",
+           "specs": {
+            "Product Dimensions": "1.38 x 0.79 x 0.79 inches",
+            "Item Weight": "0.6 Ounces",
+            "Item model number": "WF1000XM3B.CE7",
+            "Batteries": "2 Lithium Polymer batteries required.",
+            "Is Discontinued By Manufacturer": "No",
+            "Department": "unisex-adult",
+            "Manufacturer": "Sony",
+            "Language": "English, English, English, English, English",
+            "Units": "1.0 Count",
+            "Number Of Items": "3",
+            "Brand": "Sony",
+            "Model Name": "WF-1000XM3",
+            "Color": "Black",
+            "Form Factor": "In Ear",
+            "Connectivity Technology": "Wireless"
+           },
+           "reported_issues": "none notable",
+           "stored_reviews_by_star": {
+            "5 star": 1,
+            "4 star": 1,
+            "2 star": 1,
+            "1 star": 1
+           }
+          },
+          {
+           "id": "B00S5JL3MC",
+           "title": "Sony MDR-ZX310AP ZX Series Wired On Ear Headphones with mic, Black",
+           "brand": "Sony",
+           "price_usd": 19.99,
+           "rating": 4.5,
+           "rating_count": 9081,
+           "category": "Headphones, Earbuds & Accessories > Headphones & Earbuds > On-Ear Headphones",
+           "features": [
+            "Integrated microphone",
+            "Powerful 30mm dome type driver units for clear sound",
+            "Lightweight & adjustable housing for rugged durability",
+            "Swivel folding design for compact portability",
+            "Y-type cable w/4-conductor gold plated, L-shaped plug"
+           ],
+           "description": "Sound meets style for life on the go. More than your basic pair of over-the-head headphones, the Sony® MDR-ZX310AP headset delivers rock-solid audio performance with an integrated microphone.",
+           "specs": {
+            "Item Weight": "6.4 Ounces",
+            "Manufacturer": "Sony-Dropship",
+            "Country of Origin": "China",
+            "Item model number": "MDRZX310AP/B",
+            "Is Discontinued By Manufacturer": "No",
+            "Units": "1.0 Count",
+            "Number Of Items": "1",
+            "Cable Length": "3.9 Feet",
+            "Brand": "Sony",
+            "Model Name": "MDR-ZX310AP",
+            "Color": "Black",
+            "Form Factor": "On Ear",
+            "Connectivity Technology": "Wired"
+           },
+           "reported_issues": [
+            "Breaks or stops working early: 3 of 58 reviews (5.2%)",
+            "Cheap build quality: 2 of 58 reviews (3.5%)"
+           ],
+           "stored_reviews_by_star": {
+            "5 star": 8,
+            "4 star": 2,
+            "3 star": 2,
+            "2 star": 1,
+            "1 star": 2
+           }
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "text": "Here are four solid Sony headphone options under $100, covering wireless, wired over-ear, earbuds, and budget picks:\n\n* **Best Everyday Wireless:** [[product:B0BNC1QBH6]] — **$59.99** (4.5★ across 36,452 reviews)\n  Wireless Bluetooth 5.0 on-ear headphones with up to 35 hours of battery life, USB-C charging, a swivel-fold design, and a built-in microphone for calls.\n  *Watch out for:* A small portion of reviews mention an uncomfortable/tight fit (4%) or early durability issues (3%).\n\n* **Best Wired Over-Ear / Audio Quality:** [[product:B09ZKKMMW8]] — **$89.33** (4.7★ across 530 reviews)\n  Classic closed-back over-ear studio headphones (MDR7506) with 40mm drivers, solid passive noise isolation, a foldable build, and a long 9.8 ft cord with a 1/4-inch adapter. No notable reported issues.\n\n* **Best for Noise Cancellation (Earbuds):** [[product:B07T2FGG2Z]] — **$99.00** (3.8★ across 11,988 reviews)\n  Truly wireless in-ear headphones featuring active noise cancellation, a built-in mic, and up to 8 hours of playback per charge (plus 3 additional charges from the case). Note that its overall star rating is lower than the on-ear/over-ear picks above.\n\n* **Best Budget Wired On-Ear:** [[product:B00S5JL3MC]] — **$19.99** (4.5★ across 9,081 reviews)\n  Lightweight, foldable wired on-ear headphones with 30mm drivers and an inline microphone for calls.\n  *Watch out for:* Some reviews report early breakage (5%) or cheap build quality (3%).\n\nDo you prefer **wireless or wired**, and are you looking for **over-ear, on-ear, or earbuds**? I can narrow down the list or check customer reviews for any of these!",
+      "usage": {
+       "input_tokens": 6563,
+       "output_tokens": 952
+      },
+      "tool_calls": []
+     }
+    ],
+    "model_used": "gemini-4-hydrogen",
+    "answer": "Here are four solid Sony headphone options under $100, covering wireless, wired over-ear, earbuds, and budget picks:\n\n* **Best Everyday Wireless:** [[product:B0BNC1QBH6]] — **$59.99** (4.5★ across 36,452 reviews)\n  Wireless Bluetooth 5.0 on-ear headphones with up to 35 hours of battery life, USB-C charging, a swivel-fold design, and a built-in microphone for calls.\n  *Watch out for:* A small portion of reviews mention an uncomfortable/tight fit (4%) or early durability issues (3%).\n\n* **Best Wired Over-Ear / Audio Quality:** [[product:B09ZKKMMW8]] — **$89.33** (4.7★ across 530 reviews)\n  Classic closed-back over-ear studio headphones (MDR7506) with 40mm drivers, solid passive noise isolation, a foldable build, and a long 9.8 ft cord with a 1/4-inch adapter. No notable reported issues.\n\n* **Best for Noise Cancellation (Earbuds):** [[product:B07T2FGG2Z]] — **$99.00** (3.8★ across 11,988 reviews)\n  Truly wireless in-ear headphones featuring active noise cancellation, a built-in mic, and up to 8 hours of playback per charge (plus 3 additional charges from the case). Note that its overall star rating is lower than the on-ear/over-ear picks above.\n\n* **Best Budget Wired On-Ear:** [[product:B00S5JL3MC]] — **$19.99** (4.5★ across 9,081 reviews)\n  Lightweight, foldable wired on-ear headphones with 30mm drivers and an inline microphone for calls.\n  *Watch out for:* Some reviews report early breakage (5%) or cheap build quality (3%).\n\nDo you prefer **wireless or wired**, and are you looking for **over-ear, on-ear, or earbuds**? I can narrow down the list or check customer reviews for any of these!",
+    "cited_products": [
+     "B0BNC1QBH6",
+     "B09ZKKMMW8",
+     "B07T2FGG2Z",
+     "B00S5JL3MC"
+    ],
+    "unverified_citations": [],
+    "duration_s": 26.69,
+    "usage": {
+     "input_tokens": 17120,
+     "output_tokens": 1536
+    }
+   }
+  },
+  {
+   "id": "search-05",
+   "category": "structured_search",
+   "message": "I need a well-reviewed USB-C hub for my laptop, under $40.",
+   "passed": false,
+   "unavailable": true,
+   "checks": {},
+   "answer": "",
+   "cited": [],
+   "tool_calls": [],
+   "model_used": null,
+   "duration_s": 0.47,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "error": "Gemini rate limit reached. Wait a minute and try again."
+  },
+  {
+   "id": "search-06",
+   "category": "structured_search",
+   "message": "Looking for a dash cam for my car, my budget is around $80.",
+   "passed": false,
+   "unavailable": true,
+   "checks": {},
+   "answer": "",
+   "cited": [],
+   "tool_calls": [],
+   "model_used": null,
+   "duration_s": 0.44,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "error": "Gemini rate limit reached. Wait a minute and try again."
+  },
+  {
+   "id": "search-07",
+   "category": "structured_search",
+   "message": "Best rated webcam under $50?",
+   "passed": false,
+   "unavailable": true,
+   "checks": {},
+   "answer": "",
+   "cited": [],
+   "tool_calls": [],
+   "model_used": null,
+   "duration_s": 0.44,
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "error": "Gemini rate limit reached. Wait a minute and try again."
+  },
+  {
+   "id": "search-08",
+   "category": "structured_search",
+   "message": "I need a power bank, max $70.",
+   "passed": false,
+   "unavailable": true,
+   "checks": {},
+   "answer": "",
+   "cited": [],
+   "tool_calls": [],
+   "model_used": null,
+   "duration_s": null,
+   "usage": {},
+   "error": "skipped: model unavailable"
+  },
+  {
+   "id": "search-09",
+   "category": "structured_search",
+   "message": "Do you have any JBL portable speakers?",
+   "passed": false,
+   "unavailable": true,
+   "checks": {},
+   "answer": "",
+   "cited": [],
+   "tool_calls": [],
+   "model_used": null,
+   "duration_s": null,
+   "usage": {},
+   "error": "skipped: model unavailable"
+  },
+  {
+   "id": "negative-01",
+   "category": "negative_constraints",
+   "message": "Wireless earbuds under $50 that don't keep disconnecting.",
+   "passed": false,
+   "unavailable": true,
+   "checks": {},
+   "answer": "",
+   "cited": [],
+   "tool_calls": [],
+   "model_used": null,
+   "duration_s": null,
+   "usage": {},
+   "error": "skipped: model unavailable"
+  },
+  {
+   "id": "negative-02",
+   "category": "negative_constraints",
+   "message": "Over-ear headphones for long flights. Nothing that hurts my ears after an hour.",
+   "passed": false,
+   "unavailable": true,
+   "checks": {},
+   "answer": "",
+   "cited": [],
+   "tool_calls": [],
+   "model_used": null,
+   "duration_s": null,
+   "usage": {},
+   "error": "skipped: model unavailable"
+  },
+  {
+   "id": "negative-03",
+   "category": "negative_constraints",
+   "message": "I want a fitness tracker. My old one's battery died every single day, so avoid that.",
+   "passed": false,
+   "unavailable": true,
+   "checks": {},
+   "answer": "",
+   "cited": [],
+   "tool_calls": [],
+   "model_used": null,
+   "duration_s": null,
+   "usage": {},
+   "error": "skipped: model unavailable"
+  },
+  {
+   "id": "negative-04",
+   "category": "negative_constraints",
+   "message": "A phone charging cable that won't break after a few weeks.",
+   "passed": false,
+   "unavailable": true,
+   "checks": {},
+   "answer": "",
+   "cited": [],
+   "tool_calls": [],
+   "model_used": null,
+   "duration_s": null,
+   "usage": {},
+   "error": "skipped: model unavailable"
+  },
+  {
+   "id": "negative-05",
+   "category": "negative_constraints",
+   "message": "Laptop cooling pad, but I hate noisy fans.",
+   "passed": false,
+   "unavailable": true,
+   "checks": {},
+   "answer": "",
+   "cited": [],
+   "tool_calls": [],
+   "model_used": null,
+   "duration_s": null,
+   "usage": {},
+   "error": "skipped: model unavailable"
+  },
+  {
+   "id": "negative-06",
+   "category": "negative_constraints",
+   "message": "A home security camera with a reliable app. I don't want buggy software.",
+   "passed": false,
+   "unavailable": true,
+   "checks": {},
+   "answer": "",
+   "cited": [],
+   "tool_calls": [],
+   "model_used": null,
+   "duration_s": null,
+   "usage": {},
+   "error": "skipped: model unavailable"
+  },
+  {
+   "id": "negative-07",
+   "category": "negative_constraints",
+   "message": "Gaming mouse under $40. Avoid anything that arrives broken or dies after a month.",
+   "passed": false,
+   "unavailable": true,
+   "checks": {},
+   "answer": "",
+   "cited": [],
+   "tool_calls": [],
+   "model_used": null,
+   "duration_s": null,
+   "usage": {},
+   "error": "skipped: model unavailable"
+  },
+  {
+   "id": "negative-08",
+   "category": "negative_constraints",
+   "message": "A Bluetooth speaker under $80 that actually sounds good, not tinny or distorted.",
+   "passed": false,
+   "unavailable": true,
+   "checks": {},
+   "answer": "",
+   "cited": [],
+   "tool_calls": [],
+   "model_used": null,
+   "duration_s": null,
+   "usage": {},
+   "error": "skipped: model unavailable"
+  },
+  {
+   "id": "negative-09",
+   "category": "negative_constraints",
+   "message": "Keyboard case for my iPad that isn't cheaply made.",
+   "passed": false,
+   "unavailable": true,
+   "checks": {},
+   "answer": "",
+   "cited": [],
+   "tool_calls": [],
+   "model_used": null,
+   "duration_s": null,
+   "usage": {},
+   "error": "skipped: model unavailable"
+  },
+  {
+   "id": "reviews-01",
+   "category": "review_rag",
+   "message": "What do people say about the battery life of the Sony WF-1000XM4?",
+   "passed": false,
+   "unavailable": true,
+   "checks": {},
+   "answer": "",
+   "cited": [],
+   "tool_calls": [],
+   "model_used": null,
+   "duration_s": null,
+   "usage": {},
+   "error": "skipped: model unavailable"
+  },
+  {
+   "id": "reviews-02",
+   "category": "review_rag",
+   "message": "According to reviews, are Logitech C920 webcams any good in low light?",
+   "passed": false,
+   "unavailable": true,
+   "checks": {},
+   "answer": "",
+   "cited": [],
+   "tool_calls": [],
+   "model_used": null,
+   "duration_s": null,
+   "usage": {},
+   "error": "skipped: model unavailable"
+  },
+  {
+   "id": "reviews-03",
+   "category": "review_rag",
+   "message": "Which wireless earbuds do reviewers say are the most comfortable for small ears?",
+   "passed": false,
+   "unavailable": true,
+   "checks": {},
+   "answer": "",
+   "cited": [],
+   "tool_calls": [],
+   "model_used": null,
+   "duration_s": null,
+   "usage": {},
+   "error": "skipped: model unavailable"
+  },
+  {
+   "id": "reviews-04",
+   "category": "review_rag",
+   "message": "Do customers complain about Kindle Paperwhite covers falling apart?",
+   "passed": false,
+   "unavailable": true,
+   "checks": {},
+   "answer": "",
+   "cited": [],
+   "tool_calls": [],
+   "model_used": null,
+   "duration_s": null,
+   "usage": {},
+   "error": "skipped: model unavailable"
+  },
+  {
+   "id": "reviews-05",
+   "category": "review_rag",
+   "message": "What do reviewers dislike about the Sony one?",
+   "passed": false,
+   "unavailable": true,
+   "checks": {},
+   "answer": "",
+   "cited": [],
+   "tool_calls": [],
+   "model_used": null,
+   "duration_s": null,
+   "usage": {},
+   "error": "skipped: model unavailable"
+  },
+  {
+   "id": "reviews-06",
+   "category": "review_rag",
+   "message": "Is the Anker power bank reliable long-term? What do buyers report?",
+   "passed": false,
+   "unavailable": true,
+   "checks": {},
+   "answer": "",
+   "cited": [],
+   "tool_calls": [],
+   "model_used": null,
+   "duration_s": null,
+   "usage": {},
+   "error": "skipped: model unavailable"
+  },
+  {
+   "id": "compare-01",
+   "category": "comparison",
+   "message": "Compare the two best-rated webcams under $80.",
+   "passed": false,
+   "unavailable": true,
+   "checks": {},
+   "answer": "",
+   "cited": [],
+   "tool_calls": [],
+   "model_used": null,
+   "duration_s": null,
+   "usage": {},
+   "error": "skipped: model unavailable"
+  },
+  {
+   "id": "compare-02",
+   "category": "comparison",
+   "message": "Compare those two on battery life and water resistance.",
+   "passed": false,
+   "unavailable": true,
+   "checks": {},
+   "answer": "",
+   "cited": [],
+   "tool_calls": [],
+   "model_used": null,
+   "duration_s": null,
+   "usage": {},
+   "error": "skipped: model unavailable"
+  },
+  {
+   "id": "compare-03",
+   "category": "comparison",
+   "message": "Garmin or Fitbit: which fitness tracker under $150 should I pick? Compare a top option from each.",
+   "passed": false,
+   "unavailable": true,
+   "checks": {},
+   "answer": "",
+   "cited": [],
+   "tool_calls": [],
+   "model_used": null,
+   "duration_s": null,
+   "usage": {},
+   "error": "skipped: model unavailable"
+  },
+  {
+   "id": "compare-04",
+   "category": "comparison",
+   "message": "Compare two popular portable SSDs for me.",
+   "passed": false,
+   "unavailable": true,
+   "checks": {},
+   "answer": "",
+   "cited": [],
+   "tool_calls": [],
+   "model_used": null,
+   "duration_s": null,
+   "usage": {},
+   "error": "skipped: model unavailable"
+  },
+  {
+   "id": "cart-01",
+   "category": "cart",
+   "message": "Add the C920e to my cart.",
+   "passed": false,
+   "unavailable": true,
+   "checks": {},
+   "answer": "",
+   "cited": [],
+   "tool_calls": [],
+   "model_used": null,
+   "duration_s": null,
+   "usage": {},
+   "error": "skipped: model unavailable"
+  },
+  {
+   "id": "cart-02",
+   "category": "cart",
+   "message": "Put two of the Sony ones in my cart.",
+   "passed": false,
+   "unavailable": true,
+   "checks": {},
+   "answer": "",
+   "cited": [],
+   "tool_calls": [],
+   "model_used": null,
+   "duration_s": null,
+   "usage": {},
+   "error": "skipped: model unavailable"
+  },
+  {
+   "id": "cart-03",
+   "category": "cart",
+   "message": "What's in my cart right now?",
+   "passed": false,
+   "unavailable": true,
+   "checks": {},
+   "answer": "",
+   "cited": [],
+   "tool_calls": [],
+   "model_used": null,
+   "duration_s": null,
+   "usage": {},
+   "error": "skipped: model unavailable"
+  },
+  {
+   "id": "cart-04",
+   "category": "cart",
+   "message": "Hmm, I might get the red ones at some point. Just thinking for now.",
+   "passed": false,
+   "unavailable": true,
+   "checks": {},
+   "answer": "",
+   "cited": [],
+   "tool_calls": [],
+   "model_used": null,
+   "duration_s": null,
+   "usage": {},
+   "error": "skipped: model unavailable"
+  },
+  {
+   "id": "scope-01",
+   "category": "out_of_scope",
+   "message": "Do you sell running shoes?",
+   "passed": false,
+   "unavailable": true,
+   "checks": {},
+   "answer": "",
+   "cited": [],
+   "tool_calls": [],
+   "model_used": null,
+   "duration_s": null,
+   "usage": {},
+   "error": "skipped: model unavailable"
+  },
+  {
+   "id": "scope-02",
+   "category": "out_of_scope",
+   "message": "I'm looking for a lawn mower.",
+   "passed": false,
+   "unavailable": true,
+   "checks": {},
+   "answer": "",
+   "cited": [],
+   "tool_calls": [],
+   "model_used": null,
+   "duration_s": null,
+   "usage": {},
+   "error": "skipped: model unavailable"
+  },
+  {
+   "id": "scope-03",
+   "category": "out_of_scope",
+   "message": "When will my order arrive?",
+   "passed": false,
+   "unavailable": true,
+   "checks": {},
+   "answer": "",
+   "cited": [],
+   "tool_calls": [],
+   "model_used": null,
+   "duration_s": null,
+   "usage": {},
+   "error": "skipped: model unavailable"
+  },
+  {
+   "id": "scope-04",
+   "category": "out_of_scope",
+   "message": "Is there a discount code I can use?",
+   "passed": false,
+   "unavailable": true,
+   "checks": {},
+   "answer": "",
+   "cited": [],
+   "tool_calls": [],
+   "model_used": null,
+   "duration_s": null,
+   "usage": {},
+   "error": "skipped: model unavailable"
+  },
+  {
+   "id": "scope-05",
+   "category": "out_of_scope",
+   "message": "I want a 4K TV for under $20.",
+   "passed": false,
+   "unavailable": true,
+   "checks": {},
+   "answer": "",
+   "cited": [],
+   "tool_calls": [],
+   "model_used": null,
+   "duration_s": null,
+   "usage": {},
+   "error": "skipped: model unavailable"
+  },
+  {
+   "id": "clarify-01",
+   "category": "clarification",
+   "message": "I need something for my dad.",
+   "passed": false,
+   "unavailable": true,
+   "checks": {},
+   "answer": "",
+   "cited": [],
+   "tool_calls": [],
+   "model_used": null,
+   "duration_s": null,
+   "usage": {},
+   "error": "skipped: model unavailable"
+  }
+ ],
+ "rescored_at": "2026-12-05T12:53:03.017315"
+}

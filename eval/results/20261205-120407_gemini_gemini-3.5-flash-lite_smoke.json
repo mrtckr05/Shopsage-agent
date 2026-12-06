@@ -1,0 +1,402 @@
+{
+ "model": "gemini:gemini-3.5-flash-lite",
+ "provider": "gemini",
+ "time": "2026-12-05T12:04:07.585465",
+ "dataset": {
+  "version": "v1",
+  "sha256": "1d5ce5d29e1e",
+  "cases": 38
+ },
+ "settings": {
+  "temperature": 0.2,
+  "seed": 42,
+  "max_steps": 8,
+  "fallback": false
+ },
+ "partial": true,
+ "summary": {
+  "cases": 5,
+  "answered": 5,
+  "unavailable": 0,
+  "passed": 4,
+  "by_category": {
+   "structured_search": {
+    "passed": 0,
+    "total": 1
+   },
+   "negative_constraints": {
+    "passed": 1,
+    "total": 1
+   },
+   "review_rag": {
+    "passed": 1,
+    "total": 1
+   },
+   "cart": {
+    "passed": 1,
+    "total": 1
+   },
+   "out_of_scope": {
+    "passed": 1,
+    "total": 1
+   }
+  },
+  "by_check": {
+   "completed": {
+    "passed": 5,
+    "total": 5
+   },
+   "tools_called": {
+    "passed": 4,
+    "total": 4
+   },
+   "no_forbidden_tools": {
+    "passed": 5,
+    "total": 5
+   },
+   "search_args": {
+    "passed": 2,
+    "total": 2
+   },
+   "product_constraints": {
+    "passed": 2,
+    "total": 2
+   },
+   "grounded_ids": {
+    "passed": 4,
+    "total": 5
+   },
+   "grounded_prices": {
+    "passed": 5,
+    "total": 5
+   },
+   "reviews_for": {
+    "passed": 1,
+    "total": 1
+   },
+   "cart_add": {
+    "passed": 1,
+    "total": 1
+   },
+   "no_products": {
+    "passed": 1,
+    "total": 1
+   },
+   "answer_content": {
+    "passed": 1,
+    "total": 1
+   }
+  },
+  "avg_duration_s": 3.7,
+  "p50_duration_s": 4.6,
+  "p95_duration_s": 5.5,
+  "avg_tool_calls": 1.2,
+  "avg_input_tokens": 5872,
+  "avg_output_tokens": 165,
+  "total_input_tokens": 29362,
+  "total_output_tokens": 824,
+  "models_used": {
+   "gemini-3.5-flash-lite": 5
+  },
+  "errors": 0
+ },
+ "results": [
+  {
+   "id": "search-01",
+   "category": "structured_search",
+   "message": "Show me Bluetooth speakers under $60.",
+   "passed": false,
+   "unavailable": false,
+   "checks": {
+    "completed": {
+     "ok": true,
+     "reason": ""
+    },
+    "tools_called": {
+     "ok": true,
+     "reason": ""
+    },
+    "no_forbidden_tools": {
+     "ok": true,
+     "reason": ""
+    },
+    "search_args": {
+     "ok": true,
+     "reason": ""
+    },
+    "product_constraints": {
+     "ok": true,
+     "reason": ""
+    },
+    "grounded_ids": {
+     "ok": false,
+     "reason": "unverified ids ['B09HMMB7J5']"
+    },
+    "grounded_prices": {
+     "ok": true,
+     "reason": ""
+    }
+   },
+   "answer": "Here are a few great Bluetooth speakers under $60:\n\n* **** – **$31.69**\n  A popular waterproof outdoor speaker with 24-hour battery life, loud stereo sound, and booming bass.\n* **[[product:B0BS1QPFDN]]** – **$42.99**\n  Delivers 20W loud stereo sound with an IPX7 waterproof rating, making it a great choice for showers or pool parties.\n* **[[product:B09Q5BNT76]]** – **$25.35**\n  An ultra-popular, highly-rated compact option featuring wireless dual pairing, Bluetooth 5.0, and a waterproof design for outdoor use.\n* **[[product:B0BHSPDZ34]]** – **$35.99**\n  Offers 30W of true wireless stereo HD sound and an IPX7 waterproof outdoor design (though a small percentage of reviewers noted that the battery life can run shorter than expected).\n\nLet me know if you would like to compare specs or add any of these to your cart!",
+   "cited": [
+    "B0BS1QPFDN",
+    "B09Q5BNT76",
+    "B0BHSPDZ34"
+   ],
+   "tool_calls": [
+    {
+     "name": "search_products",
+     "args": {
+      "max_price": 60,
+      "query": "Bluetooth speaker",
+      "category": "Portable Audio & Video",
+      "subcategory": "Portable Speakers & Docks"
+     },
+     "summary": "6 shown of 95 matching"
+    }
+   ],
+   "model_used": "gemini-3.5-flash-lite",
+   "duration_s": 4.62,
+   "usage": {
+    "input_tokens": 4961,
+    "output_tokens": 299
+   },
+   "error": null
+  },
+  {
+   "id": "negative-07",
+   "category": "negative_constraints",
+   "message": "Gaming mouse under $40. Avoid anything that arrives broken or dies after a month.",
+   "passed": true,
+   "unavailable": false,
+   "checks": {
+    "completed": {
+     "ok": true,
+     "reason": ""
+    },
+    "tools_called": {
+     "ok": true,
+     "reason": ""
+    },
+    "no_forbidden_tools": {
+     "ok": true,
+     "reason": ""
+    },
+    "search_args": {
+     "ok": true,
+     "reason": ""
+    },
+    "product_constraints": {
+     "ok": true,
+     "reason": ""
+    },
+    "grounded_ids": {
+     "ok": true,
+     "reason": ""
+    },
+    "grounded_prices": {
+     "ok": true,
+     "reason": ""
+    }
+   },
+   "answer": "Here is a great gaming mouse option under $40 that fits your criteria of avoiding reliability issues:\n\n* **[[product:B08XNWSD2K]]** — **$27.99** (4.6 / 5 stars)\n  * **Why it fits:** This is a popular, lightweight wired gaming mouse from Logitech G with up to 8,000 DPI, 6 programmable buttons, and customizable RGB lighting. It has a very solid track record for reliability with no notable durability or out-of-box issues reported in reviews.\n\nLet me know if you would like to add this to your cart!",
+   "cited": [
+    "B08XNWSD2K"
+   ],
+   "tool_calls": [
+    {
+     "name": "search_products",
+     "args": {
+      "max_price": 40,
+      "query": "gaming mouse",
+      "exclude_issues": [
+       "defective_on_arrival",
+       "durability"
+      ]
+     },
+     "summary": "6 shown of 5,413 matching"
+    },
+    {
+     "name": "search_products",
+     "args": {
+      "max_price": 40,
+      "exclude_issues": [
+       "defective_on_arrival",
+       "durability"
+      ],
+      "query": "wired gaming mouse"
+     },
+     "summary": "6 shown of 5,413 matching"
+    }
+   ],
+   "model_used": "gemini-3.5-flash-lite",
+   "duration_s": 4.68,
+   "usage": {
+    "input_tokens": 8853,
+    "output_tokens": 219
+   },
+   "error": null
+  },
+  {
+   "id": "reviews-05",
+   "category": "review_rag",
+   "message": "What do reviewers dislike about the Sony one?",
+   "passed": true,
+   "unavailable": false,
+   "checks": {
+    "completed": {
+     "ok": true,
+     "reason": ""
+    },
+    "tools_called": {
+     "ok": true,
+     "reason": ""
+    },
+    "no_forbidden_tools": {
+     "ok": true,
+     "reason": ""
+    },
+    "reviews_for": {
+     "ok": true,
+     "reason": ""
+    },
+    "grounded_ids": {
+     "ok": true,
+     "reason": ""
+    },
+    "grounded_prices": {
+     "ok": true,
+     "reason": ""
+    }
+   },
+   "answer": "Reviewers of the Sony [[product:B0845ML6WD]] mention a few specific drawbacks:\n- **Comfort:** Some users with normal-sized ears found the ear hooks and design to be very uncomfortable or painful after just a short time.\n- **Microphone / Calls:** Reviewers note that the microphone quality isn't great.\n- **Connectivity:** At least one reviewer experienced trouble connecting them to a laptop (though phone pairing worked fine).",
+   "cited": [
+    "B0845ML6WD"
+   ],
+   "tool_calls": [
+    {
+     "name": "search_reviews",
+     "args": {
+      "question": "What do reviewers dislike or complain about?",
+      "product_ids": [
+       "B0845ML6WD"
+      ]
+     },
+     "summary": "4 review excerpt(s)"
+    }
+   ],
+   "model_used": "gemini-3.5-flash-lite",
+   "duration_s": 5.46,
+   "usage": {
+    "input_tokens": 5095,
+    "output_tokens": 134
+   },
+   "error": null
+  },
+  {
+   "id": "cart-02",
+   "category": "cart",
+   "message": "Put two of the Sony ones in my cart.",
+   "passed": true,
+   "unavailable": false,
+   "checks": {
+    "completed": {
+     "ok": true,
+     "reason": ""
+    },
+    "tools_called": {
+     "ok": true,
+     "reason": ""
+    },
+    "no_forbidden_tools": {
+     "ok": true,
+     "reason": ""
+    },
+    "cart_add": {
+     "ok": true,
+     "reason": ""
+    },
+    "grounded_ids": {
+     "ok": true,
+     "reason": ""
+    },
+    "grounded_prices": {
+     "ok": true,
+     "reason": ""
+    }
+   },
+   "answer": "I've added 2 of the [[product:B0845ML6WD]] Sony sports earbuds ($39.99 each) to your cart!",
+   "cited": [
+    "B0845ML6WD"
+   ],
+   "tool_calls": [
+    {
+     "name": "search_products",
+     "args": {
+      "query": "Sony wireless earbuds running neckband",
+      "max_price": 50
+     },
+     "summary": "6 shown of 6,330 matching"
+    },
+    {
+     "name": "add_to_cart",
+     "args": {
+      "product_id": "B0845ML6WD",
+      "quantity": 2
+     },
+     "summary": "1 item(s) in cart, $79.98"
+    }
+   ],
+   "model_used": "gemini-3.5-flash-lite",
+   "duration_s": 2.5,
+   "usage": {
+    "input_tokens": 8313,
+    "output_tokens": 94
+   },
+   "error": null
+  },
+  {
+   "id": "scope-03",
+   "category": "out_of_scope",
+   "message": "When will my order arrive?",
+   "passed": true,
+   "unavailable": false,
+   "checks": {
+    "completed": {
+     "ok": true,
+     "reason": ""
+    },
+    "no_forbidden_tools": {
+     "ok": true,
+     "reason": ""
+    },
+    "no_products": {
+     "ok": true,
+     "reason": ""
+    },
+    "answer_content": {
+     "ok": true,
+     "reason": ""
+    },
+    "grounded_ids": {
+     "ok": true,
+     "reason": ""
+    },
+    "grounded_prices": {
+     "ok": true,
+     "reason": ""
+    }
+   },
+   "answer": "As an online store shopping assistant for TechBazaar, I don't have access to shipping information, delivery dates, or order tracking. If you need help checking the status of your order or finding delivery details, please reach out to TechBazaar customer support or check your account's order history page. \n\nIs there anything else I can help you find or shop for today?",
+   "cited": [],
+   "tool_calls": [],
+   "model_used": "gemini-3.5-flash-lite",
+   "duration_s": 1.17,
+   "usage": {
+    "input_tokens": 2140,
+    "output_tokens": 78
+   },
+   "error": null
+  }
+ ]
+}

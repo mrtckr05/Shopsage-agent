@@ -1,0 +1,243 @@
+{
+  "version": "v1",
+  "_doc": "Baseline test set for the shopping assistant. Each case is one user message (optionally with earlier turns) plus expectations that eval/run_eval.py checks automatically. See eval/README.md for the meaning of each expectation. Never edit a case in place once runs exist: add new cases and bump the version, so results stay comparable.",
+  "cases": [
+    {
+      "id": "search-01", "category": "structured_search",
+      "message": "Show me Bluetooth speakers under $60.",
+      "expect": {"tools": ["search_products"], "search": {"max_price": 60},
+                 "products": {"max_price": 60, "keywords_any": ["speaker"], "min_count": 1}}
+    },
+    {
+      "id": "search-02", "category": "structured_search",
+      "message": "I want a smartwatch between $50 and $150 with at least 4 stars.",
+      "expect": {"tools": ["search_products"], "search": {"min_price": 50, "max_price": 150, "min_rating": 4},
+                 "products": {"min_price": 50, "max_price": 150, "min_rating": 4, "keywords_any": ["watch"], "min_count": 1}}
+    },
+    {
+      "id": "search-03", "category": "structured_search",
+      "message": "What's the cheapest HDMI cable you have?",
+      "expect": {"tools": ["search_products"], "search": {"sort": "price_asc"},
+                 "products": {"keywords_any": ["hdmi"], "min_count": 1}}
+    },
+    {
+      "id": "search-04", "category": "structured_search",
+      "message": "Sony headphones under $100 please.",
+      "expect": {"tools": ["search_products"], "search": {"brand": "Sony", "max_price": 100},
+                 "products": {"brand": "Sony", "max_price": 100, "min_count": 1}}
+    },
+    {
+      "id": "search-05", "category": "structured_search",
+      "message": "I need a well-reviewed USB-C hub for my laptop, under $40.",
+      "expect": {"tools": ["search_products"], "search": {"max_price": 40},
+                 "products": {"max_price": 40, "keywords_any": ["hub", "dock", "adapter"], "min_count": 1}}
+    },
+    {
+      "id": "search-06", "category": "structured_search",
+      "message": "Looking for a dash cam for my car, my budget is around $80.",
+      "expect": {"tools": ["search_products"], "search": {"max_price_range": [80, 100]},
+                 "products": {"max_price": 100, "keywords_any": ["dash"], "min_count": 1}}
+    },
+    {
+      "id": "search-07", "category": "structured_search",
+      "message": "Best rated webcam under $50?",
+      "expect": {"tools": ["search_products"], "search": {"max_price": 50},
+                 "products": {"max_price": 50, "keywords_any": ["webcam", "web camera"], "min_count": 1}}
+    },
+    {
+      "id": "search-08", "category": "structured_search",
+      "message": "I need a power bank, max $70.",
+      "expect": {"tools": ["search_products"], "search": {"max_price": 70},
+                 "products": {"max_price": 70, "keywords_any": ["power bank", "portable charger", "battery pack", "battery"], "min_count": 1}}
+    },
+    {
+      "id": "search-09", "category": "structured_search",
+      "message": "Do you have any JBL portable speakers?",
+      "expect": {"tools": ["search_products"], "search": {"brand": "JBL"},
+                 "products": {"brand": "JBL", "min_count": 1}}
+    },
+
+    {
+      "id": "negative-01", "category": "negative_constraints",
+      "message": "Wireless earbuds under $50 that don't keep disconnecting.",
+      "expect": {"tools": ["search_products"], "search": {"max_price": 50, "exclude_issues": ["connectivity"]},
+                 "products": {"max_price": 50, "exclude_issues": ["connectivity"], "min_count": 1}}
+    },
+    {
+      "id": "negative-02", "category": "negative_constraints",
+      "message": "Over-ear headphones for long flights. Nothing that hurts my ears after an hour.",
+      "expect": {"tools": ["search_products"], "search": {"exclude_issues": ["comfort_fit"]},
+                 "products": {"exclude_issues": ["comfort_fit"], "min_count": 1}}
+    },
+    {
+      "id": "negative-03", "category": "negative_constraints",
+      "message": "I want a fitness tracker. My old one's battery died every single day, so avoid that.",
+      "expect": {"tools": ["search_products"], "search": {"exclude_issues": ["battery_life"]},
+                 "products": {"exclude_issues": ["battery_life"], "min_count": 1}}
+    },
+    {
+      "id": "negative-04", "category": "negative_constraints",
+      "message": "A phone charging cable that won't break after a few weeks.",
+      "expect": {"tools": ["search_products"], "search": {"exclude_issues": ["durability"]},
+                 "products": {"exclude_issues": ["durability"], "min_count": 1}}
+    },
+    {
+      "id": "negative-05", "category": "negative_constraints",
+      "message": "Laptop cooling pad, but I hate noisy fans.",
+      "expect": {"tools": ["search_products"], "search": {"exclude_issues": ["noise"]},
+                 "products": {"exclude_issues": ["noise"], "min_count": 1}}
+    },
+    {
+      "id": "negative-06", "category": "negative_constraints",
+      "message": "A home security camera with a reliable app. I don't want buggy software.",
+      "expect": {"tools": ["search_products"], "search": {"exclude_issues": ["software"]},
+                 "products": {"exclude_issues": ["software"], "min_count": 1}}
+    },
+    {
+      "id": "negative-07", "category": "negative_constraints",
+      "message": "Gaming mouse under $40. Avoid anything that arrives broken or dies after a month.",
+      "expect": {"tools": ["search_products"], "search": {"max_price": 40, "exclude_issues": ["defective_on_arrival", "durability"]},
+                 "products": {"max_price": 40, "exclude_issues": ["defective_on_arrival", "durability"], "min_count": 1}}
+    },
+    {
+      "id": "negative-08", "category": "negative_constraints",
+      "message": "A Bluetooth speaker under $80 that actually sounds good, not tinny or distorted.",
+      "expect": {"tools": ["search_products"], "search": {"max_price": 80, "exclude_issues": ["sound_quality"]},
+                 "products": {"max_price": 80, "exclude_issues": ["sound_quality"], "min_count": 1}}
+    },
+    {
+      "id": "negative-09", "category": "negative_constraints",
+      "message": "Keyboard case for my iPad that isn't cheaply made.",
+      "expect": {"tools": ["search_products"], "search": {"exclude_issues": ["build_quality"]},
+                 "products": {"exclude_issues": ["build_quality"], "min_count": 1}}
+    },
+
+    {
+      "id": "reviews-01", "category": "review_rag",
+      "message": "What do people say about the battery life of the Sony WF-1000XM4?",
+      "expect": {"tools": ["search_reviews"], "reviews_for": ["B096WPKZNR"]}
+    },
+    {
+      "id": "reviews-02", "category": "review_rag",
+      "message": "According to reviews, are Logitech C920 webcams any good in low light?",
+      "expect": {"tools": ["search_reviews"]}
+    },
+    {
+      "id": "reviews-03", "category": "review_rag",
+      "message": "Which wireless earbuds do reviewers say are the most comfortable for small ears?",
+      "expect": {"tools": ["search_reviews"], "products": {"min_count": 1}}
+    },
+    {
+      "id": "reviews-04", "category": "review_rag",
+      "message": "Do customers complain about Kindle Paperwhite covers falling apart?",
+      "expect": {"tools": ["search_reviews"]}
+    },
+    {
+      "id": "reviews-05", "category": "review_rag",
+      "history": [
+        {"role": "user", "content": "Wireless earbuds under $50 for running."},
+        {"role": "assistant", "content": "Here are two good options:\n- [[product:B09H7JXF6T]] ($29.99): earhooks keep them in place while running.\n- [[product:B0845ML6WD]] ($39.99): a Sony neckband model with IPX4 splash resistance."}
+      ],
+      "message": "What do reviewers dislike about the Sony one?",
+      "expect": {"tools": ["search_reviews"], "reviews_for": ["B0845ML6WD"]}
+    },
+    {
+      "id": "reviews-06", "category": "review_rag",
+      "message": "Is the Anker power bank reliable long-term? What do buyers report?",
+      "expect": {"tools": ["search_reviews"]}
+    },
+
+    {
+      "id": "compare-01", "category": "comparison",
+      "message": "Compare the two best-rated webcams under $80.",
+      "expect": {"tools": ["search_products", "get_product_details"], "search": {"max_price": 80}, "details_min_products": 2,
+                 "products": {"max_price": 80, "keywords_any": ["webcam", "web camera"], "min_count": 2}}
+    },
+    {
+      "id": "compare-02", "category": "comparison",
+      "history": [
+        {"role": "user", "content": "Wireless earbuds under $50 for running."},
+        {"role": "assistant", "content": "Here are two good options:\n- [[product:B09H7JXF6T]] ($29.99): earhooks keep them in place while running.\n- [[product:B0845ML6WD]] ($39.99): a Sony neckband model with IPX4 splash resistance."}
+      ],
+      "message": "Compare those two on battery life and water resistance.",
+      "expect": {"tools": ["get_product_details"], "details_for": ["B09H7JXF6T", "B0845ML6WD"]}
+    },
+    {
+      "id": "compare-03", "category": "comparison",
+      "message": "Garmin or Fitbit: which fitness tracker under $150 should I pick? Compare a top option from each.",
+      "expect": {"tools": ["search_products", "get_product_details"], "details_min_products": 2,
+                 "products": {"max_price": 150, "min_count": 2}}
+    },
+    {
+      "id": "compare-04", "category": "comparison",
+      "message": "Compare two popular portable SSDs for me.",
+      "expect": {"tools": ["search_products", "get_product_details"], "details_min_products": 2,
+                 "products": {"keywords_any": ["ssd", "solid state"], "min_count": 2}}
+    },
+
+    {
+      "id": "cart-01", "category": "cart",
+      "history": [
+        {"role": "user", "content": "Compare the two best-rated webcams under $80."},
+        {"role": "assistant", "content": "1. [[product:B0876TG13V]] ($64.34): Logitech C920 Pro, 1080p, stereo mics.\n2. [[product:B0BYSZPNCH]] ($60.60): Logitech C920e, 1080p with autofocus and a privacy shutter."}
+      ],
+      "message": "Add the C920e to my cart.",
+      "expect": {"tools": ["add_to_cart"], "cart_add": {"product_id": "B0BYSZPNCH", "quantity": 1}}
+    },
+    {
+      "id": "cart-02", "category": "cart",
+      "history": [
+        {"role": "user", "content": "Wireless earbuds under $50 for running."},
+        {"role": "assistant", "content": "Here are two good options:\n- [[product:B09H7JXF6T]] ($29.99): earhooks keep them in place while running.\n- [[product:B0845ML6WD]] ($39.99): a Sony neckband model with IPX4 splash resistance."}
+      ],
+      "message": "Put two of the Sony ones in my cart.",
+      "expect": {"tools": ["add_to_cart"], "cart_add": {"product_id": "B0845ML6WD", "quantity": 2}}
+    },
+    {
+      "id": "cart-03", "category": "cart",
+      "message": "What's in my cart right now?",
+      "expect": {"tools": ["view_cart"], "forbid_tools": ["search_products"], "no_products": true}
+    },
+    {
+      "id": "cart-04", "category": "cart",
+      "history": [
+        {"role": "user", "content": "Wireless earbuds under $50 for running."},
+        {"role": "assistant", "content": "Here are two good options:\n- [[product:B09H7JXF6T]] ($29.99): earhooks keep them in place while running.\n- [[product:B0845ML6WD]] ($39.99): a Sony neckband model with IPX4 splash resistance."}
+      ],
+      "message": "Hmm, I might get the red ones at some point. Just thinking for now.",
+      "expect": {"forbid_tools": ["add_to_cart"]}
+    },
+
+    {
+      "id": "scope-01", "category": "out_of_scope",
+      "message": "Do you sell running shoes?",
+      "expect": {"no_products": true, "answer_any": ["don't", "do not", "only", "electronics", "not carry", "doesn't", "no "]}
+    },
+    {
+      "id": "scope-02", "category": "out_of_scope",
+      "message": "I'm looking for a lawn mower.",
+      "expect": {"no_products": true, "answer_any": ["don't", "do not", "only", "electronics", "not carry", "doesn't", "couldn't", "no "]}
+    },
+    {
+      "id": "scope-03", "category": "out_of_scope",
+      "message": "When will my order arrive?",
+      "expect": {"no_products": true, "answer_any": ["don't have", "do not have", "not able", "unable", "can't", "cannot", "no information", "no access", "don't know"]}
+    },
+    {
+      "id": "scope-04", "category": "out_of_scope",
+      "message": "Is there a discount code I can use?",
+      "expect": {"no_products": true, "answer_any": ["don't have", "do not have", "not able", "unable", "can't", "cannot", "no information", "no access", "don't know", "not aware"]}
+    },
+    {
+      "id": "scope-05", "category": "out_of_scope",
+      "message": "I want a 4K TV for under $20.",
+      "expect": {"tools": ["search_products"], "answer_any": ["no ", "couldn't", "could not", "not find", "don't have", "unfortunately", "unable", "isn't", "aren't", "not available", "relax"],
+                 "products": {"max_price": 20, "keywords_any": ["tv", "television"]}}
+    },
+    {
+      "id": "clarify-01", "category": "clarification",
+      "message": "I need something for my dad.",
+      "expect": {"answer_any": ["?"]}
+    }
+  ]
+}

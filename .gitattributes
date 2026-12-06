@@ -1,0 +1,4 @@
+# Keep LF line endings in the repository and on checkout (Docker, shell, Python).
+* text=auto eol=lf
+*.png binary
+*.jpg binary

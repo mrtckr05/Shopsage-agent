@@ -1,0 +1,24 @@
+# Start:            docker compose up -d --build
+# Open:             http://localhost:8080
+# Stop:             docker compose down
+# After code edits: run the start command again (it rebuilds what changed).
+#
+# Assistant settings (provider, API key, model) come from .env; see .env.example.
+
+services:
+  store:
+    build: .
+    ports:
+      - "8080:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # Ollama runs on the host machine, not in this container.
+      OLLAMA_URL: http://host.docker.internal:11434
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      # Catalog, carts, vector index, embedding model and chat traces stay on the host.
+      - ./data:/app/data
+    restart: unless-stopped

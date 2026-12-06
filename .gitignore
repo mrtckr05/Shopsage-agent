@@ -1,0 +1,22 @@
+# Secrets
+.env
+
+# Generated data (rebuild with the scripts in scripts/, see README)
+data/
+
+# Evaluation logs (result JSON files are kept as the baseline record)
+eval/results/*.log
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Frontend
+node_modules/
+dist/
+
+# Local editor / tool settings
+.claude/
+.vscode/
+.idea/
