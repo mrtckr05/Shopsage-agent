@@ -1,6 +1,7 @@
-# TechBazaar: an e-commerce store with an AI shopping assistant
+# ShopSage: an AI shopping assistant for e-commerce
 
-A demo electronics store built on real Amazon product and review data, with a
+ShopSage runs inside TechBazaar, a demo electronics store built on real Amazon
+product and review data, with a
 classic storefront and an **AI Assistant** tab where shoppers describe what they
 need in plain English, including what they want to avoid.
 
